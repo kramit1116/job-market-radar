@@ -1,0 +1,167 @@
+{
+ "name": "search_ndcg10",
+ "date": "2026-12-15T05:29:41+00:00",
+ "commit": "a02eb9e",
+ "snapshot": "20261215T050717Z",
+ "labeller": "AI model (build agent), see docs/labelling.md",
+ "note": "graded 0-3 on title and company only, on the pooled top 8 of keyword, vector (hashing embedder) and hybrid; unlisted results count as 0",
+ "embedder": "hashing-512 (word overlap, not a neural model)",
+ "queries": 24,
+ "judgments": 349,
+ "ndcg_at_10": {
+  "keyword": {
+   "mean": 0.6101795168997752,
+   "lo": 0.5467933495125167,
+   "hi": 0.67016705794354
+  },
+  "vector": {
+   "mean": 0.46264239776682886,
+   "lo": 0.38763693386683484,
+   "hi": 0.5405773550507442
+  },
+  "hybrid": {
+   "mean": 0.7121041321504672,
+   "lo": 0.6572059740825688,
+   "hi": 0.7641744877287913
+  }
+ },
+ "paired_differences": {
+  "hybrid_minus_keyword": {
+   "mean_diff": 0.101924615250692,
+   "lo": 0.017834523744581665,
+   "hi": 0.1829507303108163
+  },
+  "hybrid_minus_vector": {
+   "mean_diff": 0.24946173438363836,
+   "lo": 0.16740874777074743,
+   "hi": 0.3409686799805504
+  },
+  "vector_minus_keyword": {
+   "mean_diff": -0.14753711913294637,
+   "lo": -0.25989070461867847,
+   "hi": -0.02769959406176495
+  }
+ },
+ "per_query": {
+  "kubernetes platform engineer": {
+   "keyword": 0.655,
+   "vector": 0.6,
+   "hybrid": 0.847
+  },
+  "machine learning engineer python": {
+   "keyword": 0.785,
+   "vector": 0.642,
+   "hybrid": 0.894
+  },
+  "frontend react typescript": {
+   "keyword": 0.404,
+   "vector": 0.433,
+   "hybrid": 0.757
+  },
+  "data engineer spark airflow": {
+   "keyword": 0.341,
+   "vector": 0.734,
+   "hybrid": 0.659
+  },
+  "site reliability engineer observability": {
+   "keyword": 0.597,
+   "vector": 0.665,
+   "hybrid": 0.804
+  },
+  "backend engineer go distributed systems": {
+   "keyword": 0.608,
+   "vector": 0.419,
+   "hybrid": 0.518
+  },
+  "security engineer application security": {
+   "keyword": 0.674,
+   "vector": 0.685,
+   "hybrid": 0.789
+  },
+  "solutions architect pre-sales": {
+   "keyword": 0.821,
+   "vector": 0.282,
+   "hybrid": 0.491
+  },
+  "product manager": {
+   "keyword": 0.64,
+   "vector": 0.641,
+   "hybrid": 0.936
+  },
+  "forward deployed engineer": {
+   "keyword": 0.812,
+   "vector": 0.301,
+   "hybrid": 0.638
+  },
+  "llm agents evaluation": {
+   "keyword": 0.629,
+   "vector": 0.268,
+   "hybrid": 0.609
+  },
+  "devops terraform aws": {
+   "keyword": 0.507,
+   "vector": 0.211,
+   "hybrid": 0.573
+  },
+  "postgres database engineer": {
+   "keyword": 0.548,
+   "vector": 0.607,
+   "hybrid": 0.668
+  },
+  "ios swift mobile": {
+   "keyword": 0.843,
+   "vector": 0.396,
+   "hybrid": 0.599
+  },
+  "embedded firmware c": {
+   "keyword": 0.591,
+   "vector": 0.263,
+   "hybrid": 0.857
+  },
+  "research scientist deep learning": {
+   "keyword": 0.254,
+   "vector": 0.794,
+   "hybrid": 0.719
+  },
+  "technical writer documentation": {
+   "keyword": 0.653,
+   "vector": 0.116,
+   "hybrid": 0.9
+  },
+  "engineering manager": {
+   "keyword": 0.738,
+   "vector": 0.343,
+   "hybrid": 0.753
+  },
+  "data scientist sql statistics": {
+   "keyword": 0.593,
+   "vector": 0.362,
+   "hybrid": 0.758
+  },
+  "full stack developer remote": {
+   "keyword": 0.658,
+   "vector": 0.579,
+   "hybrid": 0.635
+  },
+  "account executive enterprise sales": {
+   "keyword": 0.483,
+   "vector": 0.535,
+   "hybrid": 0.432
+  },
+  "infrastructure engineer networking": {
+   "keyword": 0.76,
+   "vector": 0.471,
+   "hybrid": 0.652
+  },
+  "java backend engineer": {
+   "keyword": 0.297,
+   "vector": 0.604,
+   "hybrid": 0.738
+  },
+  "internship software engineering": {
+   "keyword": 0.753,
+   "vector": 0.152,
+   "hybrid": 0.864
+  }
+ }
+}

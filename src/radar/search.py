@@ -13,7 +13,10 @@ FTS_VECTOR = "(setweight(to_tsvector('english', r.title), 'A') || setweight(to_t
 
 
 def keyword(conn: psycopg.Connection, query: str, k: int = 20) -> list[Key]:
-    """Only open postings, and only one posting for each group of duplicates (its representative). `websearch_to_tsquery` takes user text safely (quotes, minus, or); `ts_rank_cd` rewards covering terms close together."""
+    """Only open postings, one for each group of duplicates (its representative).
+
+    `websearch_to_tsquery` takes user text safely (quotes, minus, or); `ts_rank_cd` rewards covering terms close together.
+    """
     cur = conn.execute(
         f"SELECT source, external_id FROM raw_postings r LEFT JOIN clusters c USING (source, external_id)"
         f" WHERE r.closed_at IS NULL AND COALESCE(c.is_representative, true) AND {FTS_VECTOR} @@ websearch_to_tsquery('english', %s)"
