@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-VERSION = 2  # 2: numpy universal-hash MinHash (different signatures, same method)
+VERSION = 3  # 2: numpy MinHash; 3: a pair must also have the same title once places, regions, languages and bracketed parts are removed
 PERMS = 64
 BANDS = 16  # 16 bands of 4 rows: a pair with Jaccard s is a candidate with probability 1 - (1 - s^4)^16
 SHINGLE = 3
@@ -56,11 +56,48 @@ def jaccard(a: frozenset[str], b: frozenset[str]) -> float:
     return len(a & b) / len(a | b)
 
 
+# Words that make two titles of one role differ only by where it is or who it is for. They are removed before titles are compared.
+# (A real deployment would use GeoNames; this list covers what the first snapshot contained and the common regions.)
+_VARIANT = {
+    "apac", "apj", "emea", "amer", "latam", "dach", "uki", "cee", "nordics", "nordic", "benelux", "anz", "na", "mea", "global", "international", "us", "uk", "eu",
+    "north", "south", "east", "west", "midwest", "northeast", "southeast", "southwest", "northwest", "central", "metro", "area", "region", "remote", "hybrid",
+    "distributed", "onsite", "speaking", "speaker", "fluent", "market", "markets", "polish", "swedish", "hebrew", "spanish", "portuguese", "german", "french",
+    "italian", "dutch", "japanese", "korean", "mandarin", "chinese", "arabic", "turkish", "danish", "norwegian", "finnish", "czech", "greek", "hindi",
+    "united", "states", "kingdom", "korea", "hong", "kong", "new", "york", "san", "francisco", "los", "angeles", "washington", "dc", "uae", "saudi",
+}  # fmt: skip
+_TITLE_TOKEN = re.compile(r"[a-z0-9+#]+")
+
+
+def _place_words() -> set[str]:
+    from radar import (
+        location,  # imported here: location is only needed for its gazetteer
+        places,
+    )
+
+    words: set[str] = set(_VARIANT) | places.ALL
+    for name in (*location.COUNTRIES, *location.CITIES):
+        words.update(_TITLE_TOKEN.findall(name))
+    return words
+
+
+_PLACES = _place_words()
+
+
+def title_key(title: str) -> frozenset[str]:
+    """The role a title names, without where or for whom: bracketed parts and a trailing " - place" go, place and region words go.
+
+    Level words (senior, principal, staff, intern, II ...) stay, so "Senior X" and "Principal X" are different roles, and so are "Strategic" and "Enterprise" segments.
+    """
+    t = re.sub(r"\([^)]*\)", " ", title.lower())
+    return frozenset(w for w in _TITLE_TOKEN.findall(t) if w not in _PLACES)
+
+
 @dataclass(frozen=True, slots=True)
 class Doc:
     key: str
     company: str
     text: str
+    title: str = ""
 
 
 def clusters(docs: Sequence[Doc], threshold: float = THRESHOLD) -> list[list[str]]:
@@ -68,6 +105,7 @@ def clusters(docs: Sequence[Doc], threshold: float = THRESHOLD) -> list[list[str
     sh = {d.key: shingles(d.text) for d in docs}
     sig = {k: minhash(v) for k, v in sh.items()}
     company = {d.key: normalise_company(d.company) for d in docs}
+    role = {d.key: title_key(d.title) for d in docs}
     buckets: dict[tuple[int, tuple[int, ...]], list[str]] = defaultdict(list)
     rows = PERMS // BANDS
     for k, s in sig.items():
@@ -89,7 +127,7 @@ def clusters(docs: Sequence[Doc], threshold: float = THRESHOLD) -> list[list[str
                 if pair in seen:
                     continue
                 seen.add(pair)
-                if company[a] == company[b] and jaccard(sh[a], sh[b]) >= threshold:
+                if company[a] == company[b] and role[a] == role[b] and jaccard(sh[a], sh[b]) >= threshold:
                     parent[find(a)] = find(b)
     groups: dict[str, list[str]] = defaultdict(list)
     for d in docs:

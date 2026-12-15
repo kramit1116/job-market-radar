@@ -72,3 +72,25 @@ def test_jaccard_and_short_texts() -> None:
     assert dedup.jaccard(dedup.shingles("a b c d"), dedup.shingles("a b c d")) == 1.0
     assert dedup.shingles("") == frozenset()
     assert dedup.normalise_company("The Acme, Inc.") == "acme"
+
+
+def test_title_key_ignores_places_and_brackets_but_not_levels_or_segments() -> None:
+    k = dedup.title_key
+    assert k("Named Account Executive, Thailand") == k("Named Account Executive, Vietnam")
+    assert k("Senior Solutions Architect (Pre-Sales)") == k("Senior Solutions Architect")
+    assert k("Business Development Representative - Polish Speaking") == k("Business Development Representative - Swedish Speaking")
+    assert k("Senior Java Engineer") != k("Principal Java Engineer")
+    assert k("Senior Customer Engineer, Strategic - Seattle") != k("Senior Customer Engineer, Enterprise - Pittsburgh")
+    assert k("Account Development Representative II") != k("Account Development Representative Intern")
+
+
+def test_same_text_but_different_roles_is_not_a_duplicate_and_chains_do_not_form() -> None:
+    """Found on the first real snapshot: postings of one company share long boilerplate, and chaining of near-matches merged unrelated roles."""
+    boiler = " ".join(f"boiler{i}" for i in range(200))
+    docs = [
+        dedup.Doc("fin", "Acme", boiler + " finance analyst duties", "Finance Analyst"),
+        dedup.Doc("eng", "Acme", boiler + " engineer duties", "Forward Deployed Engineer"),
+        dedup.Doc("eng2", "Acme", boiler + " engineer duties", "Forward Deployed Engineer - Berlin"),
+    ]
+    groups = sorted(sorted(g) for g in dedup.clusters(docs))
+    assert groups == [["eng", "eng2"], ["fin"]]

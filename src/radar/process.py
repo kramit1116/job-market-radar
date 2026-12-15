@@ -48,11 +48,11 @@ def process_clusters(conn: psycopg.Connection) -> int:
         current, total = cur.fetchone() or (0, 0)
         cur.execute("SELECT count(*) FROM raw_postings WHERE closed_at IS NULL")
         open_count = (cur.fetchone() or (0,))[0]
-        cur.execute("SELECT source, external_id, company, text, first_seen FROM raw_postings WHERE closed_at IS NULL ORDER BY first_seen, source, external_id")
+        cur.execute("SELECT source, external_id, company, text, first_seen, title FROM raw_postings WHERE closed_at IS NULL ORDER BY first_seen, source, external_id")
         rows = cur.fetchall()
         if total == open_count and current == total and total:
             return 0  # nothing added, removed or re-versioned since the last run
-        docs = [dedup.Doc(f"{r[0]}:{r[1]}", r[2], r[3]) for r in rows]
+        docs = [dedup.Doc(f"{r[0]}:{r[1]}", r[2], r[3], r[5]) for r in rows]
         groups = dedup.clusters(docs)
         order = {f"{r[0]}:{r[1]}": i for i, r in enumerate(rows)}
         cur.execute("DELETE FROM clusters")

@@ -1,0 +1,24 @@
+{
+ "name": "dedup",
+ "date": "2026-12-15T05:22:22+00:00",
+ "commit": "8d87de5",
+ "snapshot": "20261215T050717Z",
+ "labeller": "AI model (build agent), see docs/labelling.md",
+ "dedup_version": 3,
+ "postings": 5864,
+ "clusters": 4609,
+ "scores": {
+  "pairs_labelled": 100,
+  "true_duplicates_in_sample": 23,
+  "precision": 1.0,
+  "precision_95": [
+   1.0,
+   1.0
+  ],
+  "recall": 0.8141,
+  "recall_95": [
+   0.6375,
+   0.9527
+  ]
+ }
+}
