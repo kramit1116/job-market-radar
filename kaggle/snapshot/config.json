@@ -1,0 +1,6 @@
+{
+  "greenhouse": ["stripe", "airbnb", "databricks", "cloudflare", "datadog", "figma", "discord", "coinbase", "instacart", "reddit", "twilio", "mongodb", "gitlab", "asana", "dropbox", "elastic", "samsara", "okta"],
+  "lever": ["palantir", "spotify", "plaid", "kraken", "binance", "wealthfront", "weride", "paxos"],
+  "ashby": ["ramp", "notion", "openai", "linear", "vanta", "retool", "replit", "supabase", "mercury", "deel"],
+  "hn": ["latest"]
+}
