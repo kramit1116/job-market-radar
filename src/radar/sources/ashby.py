@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict
 from radar.http import PoliteClient
 from radar.model import FetchResult, RawPosting, SchemaChange
 from radar.sanitise import sanitise
-from radar.sources.base import validate
+from radar.sources.base import excerpt, validate
 
 SOURCE = "ashby"
 URL = "https://api.ashbyhq.com/posting-api/job-board/{board}"
@@ -37,7 +37,7 @@ def fetch_board(client: PoliteClient, board: str, display: str) -> FetchResult:
     data = client.get_json(URL.format(board=board))
     jobs = data.get("jobs") if isinstance(data, dict) else None
     if not isinstance(jobs, list):
-        out.changes.append(SchemaChange(SOURCE, "missing_field", "jobs", str(data)[:200]))
+        out.changes.append(SchemaChange(SOURCE, "missing_field", "jobs", excerpt(data)))
         return out
     for raw in jobs:
         if not isinstance(raw, dict):

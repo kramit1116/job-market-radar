@@ -7,7 +7,6 @@ from typing import Any
 from pydantic import BaseModel, ValidationError
 
 from radar.model import SchemaChange
-from radar.sanitise import sanitise
 
 
 def validate[M: BaseModel](source: str, model: type[M], payload: dict[str, Any], changes: list[SchemaChange]) -> M | None:
@@ -30,5 +29,16 @@ def validate[M: BaseModel](source: str, model: type[M], payload: dict[str, Any],
 
 
 def excerpt(value: object) -> str:
-    """A short example for an event. It is sanitised like any text: an event must not become a place personal data is kept."""
-    return sanitise(str(value)).text[:200]
+    """What an event keeps of a value: its shape (type, size, key names), never the value.
+
+    A new field of an ATS can hold anything, a recruiter's name included, and sanitising cannot recognise every name, so
+    the event records only that something of this shape appeared.
+    """
+    if isinstance(value, dict):
+        keys = sorted(str(k) for k in value)[:12]
+        return f"dict with {len(value)} keys: {', '.join(k[:30] for k in keys)}"
+    if isinstance(value, list):
+        return f"list of {len(value)} items"
+    if isinstance(value, str):
+        return f"str of {len(value)} characters"
+    return type(value).__name__

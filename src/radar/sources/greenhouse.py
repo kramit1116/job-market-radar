@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict
 from radar.http import PoliteClient
 from radar.model import FetchResult, RawPosting
 from radar.sanitise import sanitise
-from radar.sources.base import validate
+from radar.sources.base import excerpt, validate
 
 SOURCE = "greenhouse"
 URL = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
@@ -54,7 +54,7 @@ def fetch_board(client: PoliteClient, token: str, company: str) -> FetchResult:
     if not isinstance(jobs, list):
         from radar.model import SchemaChange
 
-        out.changes.append(SchemaChange(SOURCE, "missing_field", "jobs", str(data)[:200]))
+        out.changes.append(SchemaChange(SOURCE, "missing_field", "jobs", excerpt(data)))
         return out
     for raw in jobs:
         if not isinstance(raw, dict):

@@ -163,3 +163,10 @@ def test_hn_comments_from_job_seekers_are_not_kept() -> None:
     assert not hn.is_employer_post("SEEKING WORK | Remote | Python\nI am available.")
     assert not hn.is_employer_post("Location: Berlin\nRemote: yes\nWilling to relocate: yes\nTechnologies: Python")
     assert not hn.is_employer_post("Hi James,\nI came across your post | and liked it")  # a reply addressed to a person: first line has no "|"
+
+
+def test_events_keep_the_shape_of_an_unknown_field_not_its_value() -> None:
+    page = [{"id": 1, "title": "Dev", "absolute_url": "https://b.example/1", "content": "x", "hiringManager": "Jane Doe"}]
+    r = greenhouse.fetch_board(client(lambda req: httpx.Response(200, json={"jobs": page})), "acme", "Acme")
+    ev = [c for c in r.changes if c.field == "hiringManager"]
+    assert ev and "Jane" not in ev[0].example and ev[0].example == "str of 8 characters"

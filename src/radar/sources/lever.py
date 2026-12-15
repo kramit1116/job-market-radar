@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict
 from radar.http import PoliteClient
 from radar.model import FetchResult, RawPosting, SchemaChange
 from radar.sanitise import sanitise
-from radar.sources.base import validate
+from radar.sources.base import excerpt, validate
 
 SOURCE = "lever"
 URL = "https://api.lever.co/v0/postings/{company}"
@@ -55,7 +55,7 @@ def fetch_company(client: PoliteClient, company: str, display: str) -> FetchResu
     out = FetchResult()
     data = client.get_json(URL.format(company=company), {"mode": "json"})
     if not isinstance(data, list):
-        out.changes.append(SchemaChange(SOURCE, "bad_type", "<root>", str(data)[:200]))
+        out.changes.append(SchemaChange(SOURCE, "bad_type", "<root>", excerpt(data)))
         return out
     for raw in data:
         if not isinstance(raw, dict):
