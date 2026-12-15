@@ -37,3 +37,9 @@
 - M4 snapshot (Kaggle, 5,893 postings), labels and results (dedup, skills, seniority/mode/country), M5 search and evaluation, M6 API and UI with Playwright, M7 timing, M8 README and CI.
 - Fixes found by real data: dedup chaining, MinHash speed, job-seeker comments, matcher bugs, country detection, duplicate search results (docs/design.md section 10).
 - Not run: CI on claude/ci (never pushed this stage), docker build. Next: reviewer; then measure stage = optional neural embeddings on Kaggle, human re-check of labels.
+
+## Fix round 1 (review 60302f3)
+- 1 worker: `radar worker`, lease reclaim, failed-job cool-down, processing and checks after each pass, compose `worker` service (profile `live`). Freshness is still not measured (never run against real sources); the README says so.
+- 2 broken fetch and short fetch close nothing; board prefix compared literally. 3 terms not verified: stated in README and docs/sources.md, listed as an owner task. 4 JSON logs, `/metrics`.
+- 5 skills resolve through the taxonomy (404 when unknown). 6 evaluation docs match the files; served hybrid depth equals the evaluated one (100). 7 events keep the shape of a value. 8 rerun commands and snapshot availability in the README.
+- 146 tests. CI not pushed: the three `claude/ci` pushes of 2026-12-15 are used; push once on the next day and record the run.
