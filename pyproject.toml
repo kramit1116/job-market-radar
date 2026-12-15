@@ -20,7 +20,7 @@ where = ["src"]
 testpaths = ["tests"]
 
 [tool.ruff]
-line-length = 130
+line-length = 140
 src = ["src", "tests"]
 
 [tool.ruff.lint]
