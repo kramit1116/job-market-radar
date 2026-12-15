@@ -1,0 +1,807 @@
+{
+ "snapshot": "20261215T050717Z",
+ "labeller": "AI model (build agent), see docs/labelling.md",
+ "labelled": "2026-12-15",
+ "pairs": [
+  {
+   "a": "greenhouse:cloudflare:8102768",
+   "b": "greenhouse:cloudflare:8354700",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.38,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "ashby:openai:1f99d5d3-4512-4247-aaba-3133a3dabf5a",
+   "b": "ashby:openai:5d5b2256-ee0f-4ba6-a983-d62d0d70515d",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.339,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "ashby:openai:8ac9a248-4069-45cc-a00e-82f22f1e7ed2",
+   "b": "ashby:openai:991948b7-0305-4125-bb9a-625f5bc24189",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.324,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:4775e970-ade8-4a0d-8145-9255dc4cbac9",
+   "b": "lever:palantir:c288bb43-3c63-4557-bd96-600ef0d1b7a6",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.493,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:gitlab:8860106002",
+   "b": "greenhouse:gitlab:8980155002",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.342,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:samsara:8095469",
+   "b": "greenhouse:samsara:8325409",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.4,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8099002",
+   "b": "greenhouse:cloudflare:8274790",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.308,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:twilio:7993959",
+   "b": "greenhouse:twilio:8370335",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.423,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8088046",
+   "b": "greenhouse:cloudflare:8419243",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.327,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "ashby:openai:ae41d47e-6ae7-4640-bc65-fffbee359afc",
+   "b": "ashby:openai:c51e48ce-31ad-4176-a6d5-4a785b44ab73",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.327,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:8197674",
+   "b": "greenhouse:datadog:8440033",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.33,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8185854",
+   "b": "greenhouse:cloudflare:8406806",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.368,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "ashby:openai:5d1a6c05-e18b-43a2-8808-6498929ac253",
+   "b": "ashby:openai:a611aef9-b53e-4da1-bd1f-da78e0da22a0",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.33,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:mongodb:8176521",
+   "b": "greenhouse:mongodb:8243220",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.398,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:gitlab:8949667002",
+   "b": "greenhouse:gitlab:8970731002",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.338,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:twilio:8258587",
+   "b": "greenhouse:twilio:8327942",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.383,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:figma:5551532004",
+   "b": "greenhouse:figma:6280278004",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.327,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:8303404",
+   "b": "greenhouse:datadog:8366583",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.339,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:c44510a1-9537-4c52-ae81-51546979fe47",
+   "b": "lever:palantir:fa060d94-f85d-4d02-be58-b81787fe57e5",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.344,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:8378413",
+   "b": "greenhouse:datadog:8429093",
+   "bucket": "0.30-0.50",
+   "jaccard": 0.387,
+   "bucket_size": 333669,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:7405115",
+   "b": "greenhouse:cloudflare:8404717",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.511,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:samsara:7679053",
+   "b": "greenhouse:samsara:8355866",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.574,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:6512321",
+   "b": "greenhouse:datadog:8287316",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.514,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:18383723-04a2-44ae-ae58-1166a76f0859",
+   "b": "lever:palantir:74aed644-d963-4c5d-b7a0-149bc35f9c50",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.633,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:gitlab:8970747002",
+   "b": "greenhouse:gitlab:8972492002",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.561,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:74748e0e-a0bc-4c53-a636-ef14e36d9b5e",
+   "b": "lever:palantir:9ba17f4a-9288-46ab-b89d-0fb1b863e2e1",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.662,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:98c244fc-444b-43ba-b152-30227191170b",
+   "b": "lever:palantir:dc02f308-bbcc-4163-b4fb-3f68efb2ce24",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.557,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:16a1b500-13fe-4c22-ad89-372093b462da",
+   "b": "lever:palantir:51bafe1f-2e8e-4ba7-9692-880fcb4cbabe",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.597,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8122875",
+   "b": "greenhouse:cloudflare:8158016",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.512,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:figma:5552530004",
+   "b": "greenhouse:figma:6282558004",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.514,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:6a82fd06-5754-46c2-8214-9ca4cd89fb9d",
+   "b": "lever:palantir:84131e3f-455e-47fc-9c11-898d95f09048",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.536,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:samsara:7618041",
+   "b": "greenhouse:samsara:8359088",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.521,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:55005ee7-4e06-4520-b569-f6e8f26745cb",
+   "b": "lever:palantir:c38bb622-6f8e-43a1-8ae7-32291da328a8",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.68,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:e168a922-a2f0-45d0-912c-678d66e15118",
+   "b": "lever:palantir:ead4e034-e6e1-4993-86d1-ad9b8e2933a5",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.597,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:16a1b500-13fe-4c22-ad89-372093b462da",
+   "b": "lever:palantir:96e4295f-3af7-48e5-a2c8-74622eaf5587",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.521,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:8c95f750-9d42-456e-91fd-464ad87e4b83",
+   "b": "lever:palantir:be4ab5cb-9caa-4c2a-97b9-c73805fca4fc",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.593,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:1e77a5e8-9843-4516-a186-7c24f0ff07a0",
+   "b": "lever:palantir:89a77547-8b74-45b2-8590-f04b16e19a59",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.665,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:elastic:8260385",
+   "b": "greenhouse:elastic:8303147",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.518,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8406806",
+   "b": "greenhouse:cloudflare:8413294",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.555,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:30c2563d-9a16-4dd7-81e8-b6f646384199",
+   "b": "lever:palantir:ff2c33a1-f707-4fc2-b003-4ba878812edf",
+   "bucket": "0.50-0.70",
+   "jaccard": 0.64,
+   "bucket_size": 31937,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:7ea66860-ae93-4139-9388-b7284cb33f37",
+   "b": "lever:palantir:96a0ce26-cf84-4fa8-934b-acc4363620b2",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.709,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:6430945",
+   "b": "greenhouse:datadog:7405822",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.715,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:5742916",
+   "b": "greenhouse:datadog:7131386",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.776,
+   "bucket_size": 4599,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:mongodb:8419313",
+   "b": "greenhouse:mongodb:8447084",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.784,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:samsara:8325434",
+   "b": "greenhouse:samsara:8414804",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.726,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:7297575",
+   "b": "greenhouse:datadog:7426707",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.794,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:8141240",
+   "b": "greenhouse:datadog:8443242",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.735,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:elastic:8406163",
+   "b": "greenhouse:elastic:8406168",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.791,
+   "bucket_size": 4599,
+   "duplicate": true
+  },
+  {
+   "a": "lever:palantir:89a77547-8b74-45b2-8590-f04b16e19a59",
+   "b": "lever:palantir:cd2423c6-da68-430c-8be5-0ae7eea36497",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.718,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:27bf5707-96fa-460e-8a5b-53bc192ca87b",
+   "b": "lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.729,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:7439145",
+   "b": "greenhouse:datadog:7465857",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.793,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8406159",
+   "b": "greenhouse:cloudflare:8411781",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.798,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:elastic:8378131",
+   "b": "greenhouse:elastic:8378143",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.756,
+   "bucket_size": 4599,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:databricks:8549248002",
+   "b": "greenhouse:databricks:8687483002",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.707,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:samsara:8304388",
+   "b": "greenhouse:samsara:8325429",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.715,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:68d690cf-fc8a-4755-9b69-abe13f93d262",
+   "b": "lever:palantir:b4d82318-0ad6-4730-9b6e-2c8676b2e768",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.716,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:mongodb:7976421",
+   "b": "greenhouse:mongodb:8463012",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.794,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:databricks:7856268002",
+   "b": "greenhouse:databricks:8438948002",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.741,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:22053072-4c22-49c4-8299-28e107ceeb98",
+   "b": "lever:palantir:bb7af139-064c-4a59-a784-9ba8c4324d21",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.721,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:b0ae5f2e-ef97-437b-b2e1-a3098ecc154f",
+   "b": "lever:palantir:b0e1823a-fbe7-4c9d-a4d3-a1e738db2589",
+   "bucket": "0.70-0.80",
+   "jaccard": 0.712,
+   "bucket_size": 4599,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:elastic:8377647",
+   "b": "greenhouse:elastic:8420620",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.837,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:7057036",
+   "b": "greenhouse:datadog:8440132",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.874,
+   "bucket_size": 3703,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:cloudflare:8416989",
+   "b": "greenhouse:cloudflare:8447642",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.863,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:databricks:8559315002",
+   "b": "greenhouse:databricks:8735551002",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.838,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:mongodb:8054272",
+   "b": "greenhouse:mongodb:8381869",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.832,
+   "bucket_size": 3703,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:cloudflare:7967144",
+   "b": "greenhouse:cloudflare:8172023",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.876,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:mongodb:7191603",
+   "b": "greenhouse:mongodb:7194933",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.811,
+   "bucket_size": 3703,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:samsara:7612676",
+   "b": "greenhouse:samsara:7663706",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.854,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "ashby:notion:021f4891-c95f-41de-b8fc-66d285f57851",
+   "b": "ashby:notion:d3eab521-8adb-4576-b740-905b3894a031",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.866,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:6512326",
+   "b": "greenhouse:datadog:8147489",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.856,
+   "bucket_size": 3703,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:mongodb:7806547",
+   "b": "greenhouse:mongodb:8311246",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.822,
+   "bucket_size": 3703,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:datadog:7057036",
+   "b": "greenhouse:datadog:8419878",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.812,
+   "bucket_size": 3703,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:elastic:8406163",
+   "b": "greenhouse:elastic:8407510",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.846,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:6522747",
+   "b": "greenhouse:datadog:7439145",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.865,
+   "bucket_size": 3703,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:datadog:7405831",
+   "b": "greenhouse:datadog:7442122",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.846,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "ashby:notion:43b37ac5-1ce9-4106-8df1-1ae8515087ee",
+   "b": "ashby:notion:f7da3ea4-12ce-4bb3-95c1-e852336d608e",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.871,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:4c0fb3a1-8256-4d14-9a27-23727235752e",
+   "b": "lever:palantir:773bb739-f011-4202-88d7-362a562df0d3",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.853,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:5b0f37e6-8569-4a62-9e38-c5a4edc67dcf",
+   "b": "lever:palantir:d1ac83d0-e923-42a5-8e6d-58dd0cab25ca",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.854,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:databricks:8569416002",
+   "b": "greenhouse:databricks:8569510002",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.853,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:datadog:7410254",
+   "b": "greenhouse:datadog:7442122",
+   "bucket": "0.80-0.90",
+   "jaccard": 0.84,
+   "bucket_size": 3703,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:elastic:8378080",
+   "b": "greenhouse:elastic:8378135",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.937,
+   "bucket_size": 4768,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8335069",
+   "b": "greenhouse:cloudflare:8447399",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.946,
+   "bucket_size": 4768,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:7783835",
+   "b": "greenhouse:cloudflare:8392326",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.931,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:elastic:8378079",
+   "b": "greenhouse:elastic:8378132",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.941,
+   "bucket_size": 4768,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:7272028",
+   "b": "greenhouse:cloudflare:8179405",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.909,
+   "bucket_size": 4768,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:mongodb:8457355",
+   "b": "greenhouse:mongodb:8463009",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.977,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:elastic:8378132",
+   "b": "greenhouse:elastic:8378143",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.989,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:okta:7992071",
+   "b": "greenhouse:okta:8437968",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.964,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:samsara:8304442",
+   "b": "greenhouse:samsara:8304638",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.969,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "ashby:supabase:4857bb69-da99-4027-87f1-a6a4d03699b3",
+   "b": "ashby:supabase:dcf09dfe-55bc-44ba-b5db-1a2de7f33216",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.931,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:samsara:8094314",
+   "b": "greenhouse:samsara:8325056",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.937,
+   "bucket_size": 4768,
+   "duplicate": false
+  },
+  {
+   "a": "ashby:notion:d65659d6-b423-4dcd-bf55-9ae4a5ba7cb4",
+   "b": "ashby:notion:d8ece3fa-37ca-40c8-9092-ebccdbdadd5a",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.916,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:databricks:8878949002",
+   "b": "greenhouse:databricks:8927179002",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.934,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:cloudflare:8172200",
+   "b": "greenhouse:cloudflare:8447399",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.926,
+   "bucket_size": 4768,
+   "duplicate": false
+  },
+  {
+   "a": "lever:palantir:18383723-04a2-44ae-ae58-1166a76f0859",
+   "b": "lever:palantir:bd500579-5e1c-441f-b42f-66822d07dbba",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.986,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:elastic:8266960",
+   "b": "greenhouse:elastic:8397002",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.979,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:samsara:8148638",
+   "b": "greenhouse:samsara:8221852",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.985,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:cloudflare:8406109",
+   "b": "greenhouse:cloudflare:8462204",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.988,
+   "bucket_size": 4768,
+   "duplicate": true
+  },
+  {
+   "a": "greenhouse:cloudflare:8171942",
+   "b": "greenhouse:cloudflare:8223319",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.926,
+   "bucket_size": 4768,
+   "duplicate": false
+  },
+  {
+   "a": "greenhouse:cloudflare:8456718",
+   "b": "greenhouse:cloudflare:8467602",
+   "bucket": "0.90-1.00",
+   "jaccard": 0.965,
+   "bucket_size": 4768,
+   "duplicate": true
+  }
+ ]
+}
