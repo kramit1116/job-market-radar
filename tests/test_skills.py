@@ -58,3 +58,8 @@ def test_taxonomy_is_consistent() -> None:
     assert tax.version == 1 and len(tax.skills) >= 60
     assert all(s.aliases or s.ambiguous for s in tax.skills)
     assert all(s.context for s in tax.skills if s.ambiguous)
+
+
+def test_a_letter_inside_an_accented_word_is_not_the_language_r() -> None:
+    assert "R" not in extract("Résumé: développeur Python, Kubernetes, data analysis")
+    assert "R" in extract("Statistics, R and ggplot2 for analysis")

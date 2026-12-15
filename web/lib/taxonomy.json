@@ -1,0 +1,690 @@
+{
+ "version": 1,
+ "skills": [
+  {
+   "name": "Python",
+   "aliases": [
+    "python",
+    "python3",
+    "python 3"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "JavaScript",
+   "aliases": [
+    "javascript",
+    "ecmascript"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "TypeScript",
+   "aliases": [
+    "typescript"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "Java",
+   "aliases": [
+    "java"
+   ],
+   "category": "language",
+   "deny": [
+    "java script"
+   ]
+  },
+  {
+   "name": "C++",
+   "aliases": [
+    "c++",
+    "cpp"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "C#",
+   "aliases": [
+    "c#",
+    "csharp"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "Go",
+   "aliases": [
+    "golang"
+   ],
+   "category": "language",
+   "ambiguous_alias": [
+    "Go"
+   ],
+   "context": [
+    "backend",
+    "microservices",
+    "kubernetes",
+    "docker",
+    "python",
+    "rust",
+    "java",
+    "grpc",
+    "concurrency",
+    "programming language",
+    "language",
+    "services",
+    "engineer",
+    "developer",
+    "golang"
+   ]
+  },
+  {
+   "name": "Rust",
+   "aliases": [],
+   "category": "language",
+   "ambiguous_alias": [
+    "Rust"
+   ],
+   "context": [
+    "systems",
+    "memory",
+    "c++",
+    "cargo",
+    "tokio",
+    "wasm",
+    "language",
+    "engineer",
+    "developer",
+    "backend",
+    "safety",
+    "performance"
+   ]
+  },
+  {
+   "name": "R",
+   "aliases": [],
+   "category": "language",
+   "ambiguous_alias": [
+    "R"
+   ],
+   "context": [
+    "statistics",
+    "statistical",
+    "ggplot",
+    "tidyverse",
+    "shiny",
+    "data",
+    "python",
+    "sas",
+    "spss",
+    "stata",
+    "bioconductor",
+    "analysis",
+    "modelling"
+   ]
+  },
+  {
+   "name": "C",
+   "aliases": [],
+   "category": "language",
+   "ambiguous_alias": [
+    "C"
+   ],
+   "context": [
+    "c++",
+    "embedded",
+    "firmware",
+    "linux",
+    "kernel",
+    "rtos",
+    "drivers",
+    "systems",
+    "c/c++",
+    "microcontrollers"
+   ]
+  },
+  {
+   "name": "Swift",
+   "aliases": [
+    "swiftui"
+   ],
+   "category": "language",
+   "ambiguous_alias": [
+    "Swift"
+   ],
+   "context": [
+    "ios",
+    "macos",
+    "xcode",
+    "apple",
+    "objective-c",
+    "mobile",
+    "swiftui",
+    "uikit",
+    "app"
+   ]
+  },
+  {
+   "name": "Kotlin",
+   "aliases": [
+    "kotlin"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "Scala",
+   "aliases": [
+    "scala"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "Ruby",
+   "aliases": [
+    "ruby"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "PHP",
+   "aliases": [
+    "php"
+   ],
+   "category": "language"
+  },
+  {
+   "name": "SQL",
+   "aliases": [
+    "sql",
+    "t-sql",
+    "plsql",
+    "pl/sql"
+   ],
+   "category": "language",
+   "deny": [
+    "nosql"
+   ]
+  },
+  {
+   "name": "React",
+   "aliases": [
+    "reactjs",
+    "react.js"
+   ],
+   "category": "framework",
+   "ambiguous_alias": [
+    "React"
+   ],
+   "context": [
+    "javascript",
+    "typescript",
+    "frontend",
+    "front-end",
+    "redux",
+    "hooks",
+    "next.js",
+    "component",
+    "components",
+    "ui",
+    "web"
+   ]
+  },
+  {
+   "name": "Django",
+   "aliases": [
+    "django"
+   ],
+   "category": "framework"
+  },
+  {
+   "name": "Flask",
+   "aliases": [
+    "flask"
+   ],
+   "category": "framework"
+  },
+  {
+   "name": "FastAPI",
+   "aliases": [
+    "fastapi"
+   ],
+   "category": "framework"
+  },
+  {
+   "name": "Ruby on Rails",
+   "aliases": [
+    "ruby on rails",
+    "rails"
+   ],
+   "category": "framework",
+   "ambiguous_alias": [
+    "Rails"
+   ],
+   "context": [
+    "ruby",
+    "rspec",
+    "activerecord"
+   ]
+  },
+  {
+   "name": "Spring",
+   "aliases": [
+    "spring boot",
+    "springboot"
+   ],
+   "category": "framework"
+  },
+  {
+   "name": "Node.js",
+   "aliases": [
+    "node.js",
+    "nodejs",
+    "node js"
+   ],
+   "category": "framework"
+  },
+  {
+   "name": "Angular",
+   "aliases": [
+    "angular",
+    "angularjs"
+   ],
+   "category": "framework"
+  },
+  {
+   "name": "Vue",
+   "aliases": [
+    "vue.js",
+    "vuejs"
+   ],
+   "category": "framework",
+   "ambiguous_alias": [
+    "Vue"
+   ],
+   "context": [
+    "javascript",
+    "frontend",
+    "nuxt",
+    "typescript",
+    "components"
+   ]
+  },
+  {
+   "name": ".NET",
+   "aliases": [
+    ".net",
+    "dotnet",
+    "asp.net"
+   ],
+   "category": "framework"
+  },
+  {
+   "name": "PostgreSQL",
+   "aliases": [
+    "postgresql",
+    "postgres"
+   ],
+   "category": "database"
+  },
+  {
+   "name": "MySQL",
+   "aliases": [
+    "mysql",
+    "mariadb"
+   ],
+   "category": "database"
+  },
+  {
+   "name": "MongoDB",
+   "aliases": [
+    "mongodb",
+    "mongo"
+   ],
+   "category": "database"
+  },
+  {
+   "name": "Redis",
+   "aliases": [
+    "redis"
+   ],
+   "category": "database"
+  },
+  {
+   "name": "Elasticsearch",
+   "aliases": [
+    "elasticsearch",
+    "opensearch"
+   ],
+   "category": "database"
+  },
+  {
+   "name": "Snowflake",
+   "aliases": [
+    "snowflake"
+   ],
+   "category": "data"
+  },
+  {
+   "name": "BigQuery",
+   "aliases": [
+    "bigquery"
+   ],
+   "category": "data"
+  },
+  {
+   "name": "Spark",
+   "aliases": [
+    "apache spark",
+    "pyspark"
+   ],
+   "category": "data",
+   "ambiguous_alias": [
+    "Spark"
+   ],
+   "context": [
+    "data",
+    "hadoop",
+    "scala",
+    "databricks",
+    "pyspark",
+    "etl",
+    "pipelines",
+    "big",
+    "batch",
+    "streaming"
+   ]
+  },
+  {
+   "name": "Kafka",
+   "aliases": [
+    "apache kafka",
+    "kafka"
+   ],
+   "category": "data"
+  },
+  {
+   "name": "Airflow",
+   "aliases": [
+    "apache airflow",
+    "airflow"
+   ],
+   "category": "data"
+  },
+  {
+   "name": "dbt",
+   "aliases": [
+    "dbt"
+   ],
+   "category": "data"
+  },
+  {
+   "name": "Hadoop",
+   "aliases": [
+    "hadoop"
+   ],
+   "category": "data"
+  },
+  {
+   "name": "PyTorch",
+   "aliases": [
+    "pytorch"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "TensorFlow",
+   "aliases": [
+    "tensorflow"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "scikit-learn",
+   "aliases": [
+    "scikit-learn",
+    "sklearn"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "Machine learning",
+   "aliases": [
+    "machine learning",
+    "ml engineer",
+    "ml models"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "Deep learning",
+   "aliases": [
+    "deep learning"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "NLP",
+   "aliases": [
+    "natural language processing",
+    "nlp"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "LLMs",
+   "aliases": [
+    "large language model",
+    "large language models",
+    "llm",
+    "llms",
+    "generative ai",
+    "genai"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "Computer vision",
+   "aliases": [
+    "computer vision"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "MLOps",
+   "aliases": [
+    "mlops"
+   ],
+   "category": "ml"
+  },
+  {
+   "name": "pandas",
+   "aliases": [
+    "pandas"
+   ],
+   "category": "data",
+   "ambiguous_alias": [
+    "pandas"
+   ],
+   "context": [
+    "python",
+    "numpy",
+    "dataframe",
+    "dataframes",
+    "data",
+    "scikit-learn",
+    "jupyter"
+   ]
+  },
+  {
+   "name": "NumPy",
+   "aliases": [
+    "numpy"
+   ],
+   "category": "data"
+  },
+  {
+   "name": "AWS",
+   "aliases": [
+    "aws",
+    "amazon web services"
+   ],
+   "category": "cloud"
+  },
+  {
+   "name": "Azure",
+   "aliases": [
+    "azure"
+   ],
+   "category": "cloud"
+  },
+  {
+   "name": "GCP",
+   "aliases": [
+    "gcp",
+    "google cloud"
+   ],
+   "category": "cloud"
+  },
+  {
+   "name": "Kubernetes",
+   "aliases": [
+    "kubernetes",
+    "k8s"
+   ],
+   "category": "infrastructure"
+  },
+  {
+   "name": "Docker",
+   "aliases": [
+    "docker"
+   ],
+   "category": "infrastructure"
+  },
+  {
+   "name": "Terraform",
+   "aliases": [
+    "terraform"
+   ],
+   "category": "infrastructure"
+  },
+  {
+   "name": "Ansible",
+   "aliases": [
+    "ansible"
+   ],
+   "category": "infrastructure"
+  },
+  {
+   "name": "Linux",
+   "aliases": [
+    "linux"
+   ],
+   "category": "infrastructure"
+  },
+  {
+   "name": "CI/CD",
+   "aliases": [
+    "ci/cd",
+    "ci-cd",
+    "continuous integration",
+    "continuous delivery"
+   ],
+   "category": "infrastructure"
+  },
+  {
+   "name": "Git",
+   "aliases": [
+    "git",
+    "github",
+    "gitlab"
+   ],
+   "category": "tool",
+   "ambiguous_alias": [
+    "Git"
+   ],
+   "context": [
+    "version",
+    "control",
+    "branch",
+    "github",
+    "gitlab",
+    "workflow",
+    "repository"
+   ]
+  },
+  {
+   "name": "Prometheus",
+   "aliases": [
+    "prometheus",
+    "grafana"
+   ],
+   "category": "infrastructure"
+  },
+  {
+   "name": "GraphQL",
+   "aliases": [
+    "graphql"
+   ],
+   "category": "api"
+  },
+  {
+   "name": "REST",
+   "aliases": [
+    "rest api",
+    "rest apis",
+    "restful"
+   ],
+   "category": "api"
+  },
+  {
+   "name": "gRPC",
+   "aliases": [
+    "grpc"
+   ],
+   "category": "api"
+  },
+  {
+   "name": "Microservices",
+   "aliases": [
+    "microservice",
+    "microservices"
+   ],
+   "category": "practice"
+  },
+  {
+   "name": "Distributed systems",
+   "aliases": [
+    "distributed systems"
+   ],
+   "category": "practice"
+  },
+  {
+   "name": "System design",
+   "aliases": [
+    "system design",
+    "systems design"
+   ],
+   "category": "practice"
+  },
+  {
+   "name": "Testing",
+   "aliases": [
+    "unit test",
+    "unit tests",
+    "test automation",
+    "tdd",
+    "pytest",
+    "jest"
+   ],
+   "category": "practice"
+  },
+  {
+   "name": "Agile",
+   "aliases": [
+    "agile",
+    "scrum"
+   ],
+   "category": "practice"
+  }
+ ]
+}

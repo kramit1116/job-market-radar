@@ -12,7 +12,7 @@ from typing import Any
 
 import yaml
 
-MATCHER_VERSION = 1
+MATCHER_VERSION = 2  # 2: a one-letter name next to an accented letter ("Résumé" splits into R and sum) is not a hit
 CONTEXT_WINDOW = 8  # tokens on each side
 _TOKEN = re.compile(r"[A-Za-z0-9+#.\-/]+")
 _NOT_AFTER = {
@@ -93,6 +93,8 @@ def _ambiguous_hits(skill: Skill, text: str, words: list[tuple[str, int, int]]) 
             if token != alias:
                 continue
             nxt = text[end : end + 1]
+            if nxt.isalpha() or text[max(0, start - 1) : start].isalpha():
+                continue  # the token is part of a word with non-ASCII letters ("Résumé" -> R, sum)
             if nxt in {"&"} or text[max(0, start - 1) : start] in {"&", "-"}:
                 continue  # R&D, R-squared written with a dash, Q&R
             if i > 0 and words[i - 1][0].lower().strip(".,;:()") in _NOT_AFTER:
