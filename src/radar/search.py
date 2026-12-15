@@ -69,5 +69,5 @@ def rrf(rankings: list[list[Key]], k: int = 20, c: int = 60) -> list[Key]:
     return sorted(score, key=lambda x: (-score[x], x))[:k]
 
 
-def hybrid(conn: psycopg.Connection, embedder: Embedder, query: str, k: int = 20, depth: int = 50) -> list[Key]:
+def hybrid(conn: psycopg.Connection, embedder: Embedder, query: str, k: int = 20, depth: int = 100) -> list[Key]:
     return rrf([keyword(conn, query, depth), vector(conn, embedder, query, depth)], k)

@@ -1,13 +1,15 @@
 {
  "name": "search_ndcg10",
- "date": "2026-12-15T05:29:41+00:00",
- "commit": "a02eb9e",
+ "date": "2026-12-15T08:45:49+00:00",
+ "commit": "75b5bb4",
  "snapshot": "20261215T050717Z",
  "labeller": "AI model (build agent), see docs/labelling.md",
  "note": "graded 0-3 on title and company only, on the pooled top 8 of keyword, vector (hashing embedder) and hybrid; unlisted results count as 0",
  "embedder": "hashing-512 (word overlap, not a neural model)",
  "queries": 24,
- "judgments": 349,
+ "pooled_pairs": 428,
+ "graded_nonzero": 349,
+ "pool_depth": 8,
  "ndcg_at_10": {
   "keyword": {
    "mean": 0.6101795168997752,

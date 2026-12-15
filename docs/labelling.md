@@ -13,9 +13,9 @@ F1 below is likely higher than a human would find. The comparison is marked wher
 
 | What | How it is drawn | Size |
 |---|---|---|
-| Skill extraction, seniority, location | random sample of open postings, stratified by source, seed in `eval/sample_config.json` | see `results/processing_eval.json` |
-| Duplicate pairs | same-company pairs with Jaccard >= 0.3, drawn per similarity bucket (0.3-0.5, 0.5-0.7, 0.7-0.8, 0.8-0.9, 0.9-1.0); the estimate weights each bucket by its size | see `results/processing_eval.json` |
-| Search queries | written from skills and role names in the taxonomy and the snapshot; graded on the pooled top 20 of all three methods | see `results/search_eval.json` |
+| Skill extraction, seniority, location | random sample of open postings, stratified by source, sample ids in `eval/sample_skills.json` | see `results/skills_eval_*.json` and `results/place_seniority_eval_*.json` |
+| Duplicate pairs | same-company pairs with Jaccard >= 0.3, drawn per similarity bucket (0.3-0.5, 0.5-0.7, 0.7-0.8, 0.8-0.9, 0.9-1.0); the estimate weights each bucket by its size | see `results/dedup_v3_*.json` |
+| Search queries | written from skills and role names in the taxonomy and the snapshot; 24 queries, graded on the pooled top 8 of all three methods (428 pairs, 349 above zero) | `results/search_eval.json` |
 
 The snapshot id and the commit are recorded next to every result.
 

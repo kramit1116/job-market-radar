@@ -20,7 +20,7 @@ def main(queries_file: str, out: str, depth: int = 8) -> None:
             "keyword": search.keyword(conn, q, 100),
             "vector": search.vector(conn, emb, q, 100),
         }
-        runs["hybrid"] = search.rrf([runs["keyword"], runs["vector"]], 100)
+        runs["hybrid"] = search.hybrid(conn, emb, q, 100, depth=100)  # the function the API serves, at the depth of the other two
         pool = []
         for m in ("keyword", "vector", "hybrid"):
             for key in runs[m][:depth]:

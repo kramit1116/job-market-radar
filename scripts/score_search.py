@@ -28,7 +28,9 @@ def main(labels: str, out: str) -> None:
         "note": data["note"],
         "embedder": "hashing-512 (word overlap, not a neural model)",
         "queries": len(queries),
-        "judgments": sum(len(v) for v in data["grades"].values()),
+        "pooled_pairs": sum(len({d for m in methods for d in data["runs"][q][m][: data["depth"]]}) for q in queries),
+        "graded_nonzero": sum(len(v) for v in data["grades"].values()),
+        "pool_depth": data["depth"],
         "ndcg_at_10": {m: metrics.bootstrap_mean(scores[m]) for m in methods},
         "paired_differences": {
             "hybrid_minus_keyword": metrics.paired_bootstrap(scores["hybrid"], scores["keyword"]),

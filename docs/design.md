@@ -149,8 +149,8 @@ re-check of a sub-sample is listed as an optional owner step.
   true duplicates are found), with bootstrap intervals.
 - **Skill extraction:** precision, recall, F1 (micro and per category) on about 200 labelled postings; same for
   seniority and location accuracy.
-- **Search:** nDCG@10 for keyword, vector and hybrid on about 40 queries, with graded labels on the pooled top 20
-  of all three methods; paired bootstrap intervals for the differences.
+- **Search:** nDCG@10 for keyword, vector and hybrid on 24 queries (planned: about 40), with graded labels on the pooled top 8
+  of all three methods (planned: top 20); paired bootstrap intervals for the differences.
 - **Freshness:** time from a posting's publication (or first availability at the source) to being searchable,
   per source; run durations.
 

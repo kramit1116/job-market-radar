@@ -17,5 +17,7 @@ Not used, on purpose: LinkedIn, Naukri, Indeed and any other site whose terms re
 Every request carries the user agent `job-market-radar/<version> (research project; see repository)` and honours `Retry-After` on
 429 and 503. Each adapter can be switched off in the configuration. **Before the first real run, re-read each source's terms page,
 write the date and the quoted sentence that permits this use into the "terms checked" column, and keep the board list to
-companies that publish their roles for this purpose.** Until that is done the real-data results in this repository are marked
-pending.
+companies that publish their roles for this purpose.** **Status (2026-12-15): this was not done.** The real run happened without it. The terms pages were not fetched, so
+no quoted sentence or date can be given; the table above states what the documentation said when the adapters were written, nothing more. The real-data results
+are therefore for a private demonstration only, and the check is listed as an owner task in the control notes. Do not publish snapshot data or run the live worker
+at scale before it is done.

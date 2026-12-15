@@ -12,6 +12,9 @@ The screenshot is the real UI on the real snapshot (4,609 distinct postings). It
 
 - **Sources:** Hacker News "Who is hiring?" (official API) and the public job-board APIs of Greenhouse, Lever and Ashby for a configured list of companies
   (`kaggle/snapshot/config.json`). Terms per source: `docs/sources.md`. No LinkedIn, Naukri, Indeed or any site that refuses automated use.
+  **The terms pages of the sources were not fetched and quoted** (the build session could not open them, and the snapshot kernel did not save them): the
+  entries in `docs/sources.md` are what the documentation said when the adapters were written. Someone must check them before this data or the live worker is used
+  beyond a private demo; the snapshot is private and is not in this repository.
 - **One snapshot, taken 2026-12-15** in a private Kaggle kernel (the build session could not reach the sources): 5,893 postings fetched, 5,864 kept after
   dropping 29 Hacker News comments from job seekers, 4,609 after counting duplicates once. 35 of 42 targets answered with postings; 3 boards returned 404 and 3 were empty
   (`eval/snapshots/`). The data is mostly technology companies. **It describes this sample, not the job market.**
@@ -35,7 +38,7 @@ are not independent.
 | Skills after fixes (*tuned*) | same | precision 0.919, recall 0.988, F1 0.952 | `results/skills_eval_after_fixes.json` |
 | Seniority / work mode / country, first pass | same 50 | accuracy 0.78 / 0.82 / 0.64 | `results/place_seniority_eval_first_pass.json` |
 | Country after fixes (*tuned*) | same 50 | 0.90 (0.82 to 0.98) | `results/place_seniority_eval_after_fixes.json` |
-| Search nDCG@10 | 24 queries, 428 graded pairs, title-only grades | keyword 0.61, vector 0.46, hybrid 0.71 | `results/search_eval.json` |
+| Search nDCG@10 | 24 queries, 428 pooled pairs (349 graded above 0), title-only grades | keyword 0.61, vector 0.46, hybrid 0.71 | `results/search_eval.json` |
 | Pipeline speed | 5,864 postings, 4 shared cores | load 12 s, skills etc. 66 s, clusters 11 s, embeddings 10 s | `results/pipeline_timing.json` |
 
 Reading them honestly:
@@ -45,7 +48,13 @@ Reading them honestly:
 - The skill extractor is rule-based on a 68-skill taxonomy written by the same agent that labelled: expect a human to find lower scores. 2,242 of 5,864 postings
   (38%) have no skill at all, mostly sales, legal and finance roles the taxonomy does not cover.
 - Duplicate recall depends on title wording; titles such as "Montreal, QC" still split true duplicates. The 100 pairs were also used to find the fix.
-- Not measured: freshness over a schedule (only processing time), the LLM extractor comparison, a neural embedding model, a human re-check.
+- Not measured: freshness over a schedule (only processing time; the worker below exists and has run only against fakes in tests, never against the real sources,
+  so no real delay from publication to searchable has been measured), the LLM extractor comparison, a neural embedding model, a human re-check.
+
+**Rerunning.** From a fresh clone you can rerun the search scoring (`python scripts/score_search.py eval/labels/search.json results/search_eval.json`). The other results
+need the snapshot `20261215T050717Z`, which exists only as a private Kaggle output (sha256 of every part in `eval/snapshots/*.manifest.json`); a new snapshot (`make ingest`)
+holds different postings, and the labels in `eval/labels/` are ids of this one, so they would not apply. With the snapshot loaded (`radar.cli load-snapshot`):
+`python scripts/score_skills.py`, `score_place.py`, `score_dedup.py` and `measure_pipeline.py` regenerate the other files in `results/` (each script's first line says its arguments).
 
 ## Quickstart
 
@@ -55,7 +64,14 @@ make check                                                       # ruff, mypy, p
 make web-check                                                   # TypeScript types and tests (the CV matcher equals the Python one on a shared corpus)
 make demo        # docker compose: Postgres+pgvector, API, web app, then 240 SYNTHETIC postings -> http://127.0.0.1:3000
 make ingest      # fetch real postings with the adapters (needs network access to the sources) and load them
+docker compose --profile live up worker   # the scheduler: fetches due boards every 6 hours (HN every 12), processes, runs the quality checks
 ```
+
+The worker (`python -m radar.cli worker`, one pass with `--once`) keeps one job per configured board in Postgres, claims due jobs without two workers taking the same
+one, backs failing sources off and retries a failed one after six hours, reclaims a job whose worker died (lease of 30 minutes), and after each pass rebuilds the derived
+tables and runs the quality checks of every new run. A fetch that failed to parse, or that lists under half of a board's usual size, never closes the board's postings.
+Logs are JSON lines on stderr (`run`, `schema_change`, `close_refused`, `quality_check_failed`, `request`); the API serves `/metrics` (requests per route,
+open postings per source, seconds since the last successful run per source, jobs by state).
 
 `make demo` data is generated from templates and says so; it is for looking at the UI. Docker images are built in CI; they were not built in the build session.
 
@@ -67,7 +83,7 @@ snapshot / scheduler -> adapters (HN, Greenhouse, Lever, Ashby), polite client, 
    -> FastAPI (read-only): trends, co-occurrence, search, sources, taxonomy -> Next.js (CV matched in the browser)
 ```
 
-`docs/design.md` has the choices, rejected options and what failed. `src/radar/` code, `tests/` 136 Python tests, `web/` UI with vitest and Playwright
+`docs/design.md` has the choices, rejected options and what failed. `src/radar/` code, `tests/` 146 Python tests, `web/` UI with vitest and Playwright
 (7 flows at 1440, 820 and 390 px, including a test that the CV text appears in no request), `eval/` labels (ids and values, no posting text), `taxonomy/`.
 
 ## Limitations
