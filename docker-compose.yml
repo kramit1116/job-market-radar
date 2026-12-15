@@ -14,6 +14,14 @@ services:
     build: { context: ., dockerfile: Dockerfile.web, args: { RADAR_API: "http://api:8000" } }
     depends_on: { api: { condition: service_healthy } }
     ports: ["127.0.0.1:3000:3000"]
+  worker:
+    # The scheduler. Off by default: it fetches the public boards listed in kaggle/snapshot/config.json, which needs the
+    # sources' terms checked (docs/sources.md) and outbound network. Start it with `docker compose --profile live up worker`.
+    build: { context: ., dockerfile: Dockerfile.api }
+    command: ["python", "-m", "radar.cli", "worker", "--config", "kaggle/snapshot/config.json"]
+    environment: { RADAR_DSN: "postgresql://postgres:dev@postgres:5432/radar" }
+    depends_on: { postgres: { condition: service_healthy } }
+    profiles: ["live"]
   demo-data:
     # Loads 240 SYNTHETIC postings so the UI has something to show. Real postings come from `make ingest` or a snapshot.
     build: { context: ., dockerfile: Dockerfile.api }
