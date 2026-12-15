@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from radar import api, db, embed, search
+from tests.conftest import ADMIN
 from tests.test_analytics import seed
 
 
@@ -16,7 +17,7 @@ def client(conn: psycopg.Connection) -> Iterator[TestClient]:
     search.index_embeddings(conn, embed.HashingEmbedder())
 
     def connect() -> psycopg.Connection:
-        return db.connect(f"host=/tmp port=5433 user=pgtest dbname={conn.info.dbname}")
+        return db.connect(f"{ADMIN} dbname={conn.info.dbname}".replace("dbname=postgres dbname", "dbname"))
 
     yield TestClient(api.create_app(connect))
 
