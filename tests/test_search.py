@@ -79,3 +79,17 @@ def test_paired_bootstrap_detects_a_clear_difference_and_a_null() -> None:
     assert r["lo"] > 0
     same = metrics.paired_bootstrap(a, a)
     assert same["mean_diff"] == 0 and same["lo"] == 0 == same["hi"]
+
+
+def test_search_returns_one_posting_for_each_group_of_duplicates(conn: psycopg.Connection) -> None:
+    from radar import process
+
+    text = "Senior Site Reliability Engineer. We run Kubernetes and Terraform on AWS and need someone to keep the platform reliable every day of the week."
+    posts = [RawPosting("t", str(i), "Senior Site Reliability Engineer", "Acme", text, f"https://x/{i}", None, f"City {i}") for i in range(3)]
+    rid = db.start_run(conn, "t", "t")
+    db.store(conn, rid, "t", None, FetchResult(postings=posts), close_missing=False)
+    process.process_clusters(conn)
+    e = embed.HashingEmbedder(256)
+    search.index_embeddings(conn, e)
+    assert len(search.keyword(conn, "site reliability engineer")) == 1
+    assert len(search.vector(conn, e, "site reliability engineer")) == 1

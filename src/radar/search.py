@@ -9,13 +9,14 @@ from radar.embed import Embedder
 
 Key = tuple[str, str]  # (source, external_id)
 
-FTS_VECTOR = "(setweight(to_tsvector('english', title), 'A') || setweight(to_tsvector('english', company), 'B') || setweight(to_tsvector('english', text), 'C'))"
+FTS_VECTOR = "(setweight(to_tsvector('english', r.title), 'A') || setweight(to_tsvector('english', r.company), 'B') || setweight(to_tsvector('english', r.text), 'C'))"
 
 
 def keyword(conn: psycopg.Connection, query: str, k: int = 20) -> list[Key]:
-    """`websearch_to_tsquery` takes user text safely (quotes, minus, or); `ts_rank_cd` rewards covering terms close together."""
+    """Only open postings, and only one posting for each group of duplicates (its representative). `websearch_to_tsquery` takes user text safely (quotes, minus, or); `ts_rank_cd` rewards covering terms close together."""
     cur = conn.execute(
-        f"SELECT source, external_id FROM raw_postings WHERE closed_at IS NULL AND {FTS_VECTOR} @@ websearch_to_tsquery('english', %s)"
+        f"SELECT source, external_id FROM raw_postings r LEFT JOIN clusters c USING (source, external_id)"
+        f" WHERE r.closed_at IS NULL AND COALESCE(c.is_representative, true) AND {FTS_VECTOR} @@ websearch_to_tsquery('english', %s)"
         f" ORDER BY ts_rank_cd({FTS_VECTOR}, websearch_to_tsquery('english', %s), 1) DESC, source, external_id LIMIT %s",
         (query, query, k),
     )
@@ -43,7 +44,8 @@ def vector(conn: psycopg.Connection, embedder: Embedder, query: str, k: int = 20
     """Exact cosine similarity over all stored vectors (brute force: fine to tens of thousands of postings; the compose file
     adds pgvector with HNSW for more, and the stored vectors are the same)."""
     rows = conn.execute(
-        "SELECT e.source, e.external_id, e.vec FROM embeddings e JOIN raw_postings r USING (source, external_id) WHERE e.model = %s AND r.closed_at IS NULL",
+        "SELECT e.source, e.external_id, e.vec FROM embeddings e JOIN raw_postings r USING (source, external_id)"
+        " LEFT JOIN clusters c USING (source, external_id) WHERE e.model = %s AND r.closed_at IS NULL AND COALESCE(c.is_representative, true)",
         (embedder.name,),
     ).fetchall()
     if not rows:
