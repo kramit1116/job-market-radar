@@ -58,8 +58,9 @@ def create_app(connect: Callable[[], psycopg.Connection] | None = None) -> FastA
         seniority: str | None = None,
         work_mode: str | None = None,
         min_count: Annotated[int, Query(ge=1, le=1000)] = 20,
+        months: Annotated[int, Query(ge=1, le=240)] = 12,
     ) -> dict[str, Any]:
-        return {"skill": skill, "min_count": min_count, "points": run(lambda c: analytics.trends(c, skill, seniority, work_mode, min_count))}
+        return {"skill": skill, "min_count": min_count, "points": run(lambda c: analytics.trends(c, skill, seniority, work_mode, min_count, months))}
 
     @app.get("/api/cooccurrence")
     def cooccurrence(skill: Annotated[str, Query(min_length=1, max_length=60)], limit: Annotated[int, Query(ge=1, le=50)] = 15) -> dict[str, Any]:

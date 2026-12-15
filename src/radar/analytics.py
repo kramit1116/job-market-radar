@@ -20,8 +20,14 @@ def _f(seniority: str | None, work_mode: str | None) -> dict[str, Any]:
     return {"seniority": seniority, "work_mode": work_mode}
 
 
-def trends(conn: psycopg.Connection, skill: str, seniority: str | None = None, work_mode: str | None = None, min_count: int = 20) -> list[dict[str, Any]]:
-    """Share of postings per month that ask for `skill`: share = with_skill / total, both returned."""
+def trends(
+    conn: psycopg.Connection, skill: str, seniority: str | None = None, work_mode: str | None = None, min_count: int = 20, months: int | None = None
+) -> list[dict[str, Any]]:
+    """Share of postings per month that ask for `skill`: share = with_skill / total, both returned. `months` keeps only the latest N months.
+
+    The month is the date the source gives (first published, or last updated for sources that give only that), for postings that are open now.
+    So this is not a history of what was advertised: old months hold only the postings that are still open (survivors).
+    """
     cur = conn.execute(
         f"SELECT {MONTH} AS month, count(*) AS total, count(*) FILTER (WHERE %(skill)s = ANY(d.skills)) AS with_skill {BASE}{FILTER_SQL} GROUP BY 1 ORDER BY 1",
         {"skill": skill, **_f(seniority, work_mode)},
@@ -30,7 +36,7 @@ def trends(conn: psycopg.Connection, skill: str, seniority: str | None = None, w
     for month, total, with_skill in cur.fetchall():
         enough = total >= min_count
         out.append({"month": month, "total": total, "with_skill": with_skill, "share": round(with_skill / total, 4) if enough else None, "enough": enough})
-    return out
+    return out[-months:] if months else out
 
 
 def top_skills(conn: psycopg.Connection, limit: int = 30, seniority: str | None = None, work_mode: str | None = None) -> dict[str, Any]:

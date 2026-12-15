@@ -22,7 +22,8 @@ export default function Trends() {
       <h1>Which skills do postings ask for?</h1>
       <p className="lead">
         Share of postings that mention a skill, by month. The data is a sample of postings from sources that allow automated use, mostly technology companies. It describes that
-        sample, not the job market, and every figure shows how many postings it is based on. Duplicates are counted once.
+        sample, not the job market, and every figure shows how many postings it is based on. Duplicates are counted once. Each posting sits in the month its source
+        dates it (published, or last updated), and only postings that are open now are included, so older months hold survivors and this is not yet a history.
       </p>
       <form className="controls" onSubmit={(e) => { e.preventDefault(); if (draft.trim()) setSkill(draft.trim()); }}>
         <label>Skill<input value={draft} onChange={(e) => setDraft(e.target.value)} list="skill-list" aria-label="Skill" /></label>

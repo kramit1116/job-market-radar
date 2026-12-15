@@ -58,3 +58,9 @@ def test_top_skills_and_sources(conn: psycopg.Connection) -> None:
     top = analytics.top_skills(conn, 3)
     assert top["total"] == 10 and top["skills"][0]["postings"] >= top["skills"][-1]["postings"]
     assert analytics.sources_status(conn)[0]["open"] == 10
+
+
+def test_trends_can_be_limited_to_the_latest_months(conn: psycopg.Connection) -> None:
+    seed(conn, 30, 30)
+    assert [p["month"] for p in analytics.trends(conn, "Python", min_count=1, months=1)] == ["2026-02"]
+    assert len(analytics.trends(conn, "Python", min_count=1)) == 2
