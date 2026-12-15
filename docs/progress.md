@@ -43,3 +43,7 @@
 - 2 broken fetch and short fetch close nothing; board prefix compared literally. 3 terms not verified: stated in README and docs/sources.md, listed as an owner task. 4 JSON logs, `/metrics`.
 - 5 skills resolve through the taxonomy (404 when unknown). 6 evaluation docs match the files; served hybrid depth equals the evaluated one (100). 7 events keep the shape of a value. 8 rerun commands and snapshot availability in the README.
 - 146 tests. CI not pushed: the three `claude/ci` pushes of 2026-12-15 are used; push once on the next day and record the run.
+
+## Measure stage (2026-12-15)
+- N1 done (egg-info untracked). N2 not done: the three claude/ci pushes of today are used; push once tomorrow and record the run id. Neural embeddings, LLM extractor and freshness stay unmeasured and the README says so.
+
