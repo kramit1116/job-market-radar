@@ -22,10 +22,11 @@ _EMAIL = re.compile(
     r"[A-Za-z0-9._%+\-]+\s?(?:@|\(at\)|\[at\])\s?[A-Za-z0-9\-]+(?:\s?(?:\.|\(dot\)|\[dot\])\s?[A-Za-z0-9\-]+)+",
     re.I,
 )
-_SPELLED_EMAIL = re.compile(
-    r"\b[A-Za-z0-9._%+\-]+ at [A-Za-z0-9\-]+ dot [A-Za-z]{2,}(?: dot [A-Za-z]{2,})*\b", re.I
+_SPELLED_EMAIL = re.compile(r"\b[A-Za-z0-9._%+\-]+ at [A-Za-z0-9\-]+ dot [A-Za-z]{2,}(?: dot [A-Za-z]{2,})*\b", re.I)
+_URL = re.compile(
+    r"(?:https?://|www\.|\b(?:[a-z]{2,3}\.)?(?:linkedin|twitter|x|github|facebook|instagram|keybase|about|medium)\.(?:com|io|me)/)[^\s<>\"')\]]+",
+    re.I,
 )
-_URL = re.compile(r"(?:https?://|www\.)[^\s<>\"')\]]+", re.I)
 _PROFILE_HOSTS = re.compile(
     r"(?:linkedin\.com/(?:in|pub|comm/in)/|(?:twitter|x)\.com/(?!i/|search|intent|share|hashtag)[A-Za-z0-9_]{1,15}(?:[/?#]|$)|"
     r"github\.com/[A-Za-z0-9\-]+/?(?:[?#]|$)|facebook\.com/(?!pages|groups|events)[A-Za-z0-9.]+|instagram\.com/[A-Za-z0-9_.]+|"

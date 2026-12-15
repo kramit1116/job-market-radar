@@ -9,6 +9,7 @@ CASES = [
     ("Call +1 415 555 0134 or (020) 7946 0958", ["555 0134", "7946 0958"], "phone"),
     ("LinkedIn: https://www.linkedin.com/in/jane-doe-12345/ thanks", ["jane-doe"], "profile_link"),
     ("Find me at https://twitter.com/janedoe and https://github.com/janedoe", ["janedoe"], "profile_link"),
+    ("See linkedin.com/in/jane-doe-77 or x.com/janedoe", ["jane-doe-77", "janedoe"], "profile_link"),
     ("Ping @janedoe on the fediverse", ["@janedoe"], "handle"),
     ("Contact Jane Doe about this role", ["Jane Doe"], "name"),
     ("Recruiter: John O'Neil, Berlin", ["John O'Neil"], "name"),
@@ -53,9 +54,7 @@ def test_contact_us_and_the_team_are_not_names() -> None:
 
 
 def test_ordinary_numbers_are_not_phones() -> None:
-    out = sanitise(
-        "We have 120 engineers, founded in 2015, raised $25,000,000 and ship v2.4.1 weekly. Salary 90000-120000."
-    )
+    out = sanitise("We have 120 engineers, founded in 2015, raised $25,000,000 and ship v2.4.1 weekly. Salary 90000-120000.")
     assert out.removed["phone"] == 0
     assert "2015" in out.text and "v2.4.1" in out.text
 
