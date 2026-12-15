@@ -1,0 +1,120 @@
+from __future__ import annotations
+
+from collections import Counter
+from importlib import resources
+
+import psycopg
+from psycopg.types.json import Jsonb
+
+from radar.model import FetchResult
+
+
+def connect(dsn: str) -> psycopg.Connection:
+    return psycopg.connect(dsn, autocommit=False)
+
+
+def migrate(conn: psycopg.Connection) -> None:
+    sql = resources.files("radar.sql").joinpath("001_core.sql").read_text()
+    with conn.cursor() as cur:
+        cur.execute("SELECT to_regclass('public.raw_postings')")
+        row = cur.fetchone()
+        if row and row[0]:
+            return
+        cur.execute(sql)
+    conn.commit()
+
+
+def start_run(conn: psycopg.Connection, source: str, target: str) -> int:
+    with conn.cursor() as cur:
+        cur.execute("INSERT INTO runs (source, target) VALUES (%s, %s) RETURNING id", (source, target))
+        row = cur.fetchone()
+    assert row is not None
+    conn.commit()
+    return int(row[0])
+
+
+def store(
+    conn: psycopg.Connection, run_id: int, source: str, target_prefix: str | None, result: FetchResult, close_missing: bool
+) -> Counter[str]:
+    """Write one fetch. Idempotent: a posting is keyed by (source, external_id) and rewritten only when its content hash changed.
+
+    `close_missing`: for sources that list a whole board (ATS), a posting of this board that was not in the listing is marked
+    closed; HN threads are never closed. Re-running the same listing changes nothing but `last_seen_run`.
+    """
+    counts: Counter[str] = Counter()
+    with conn.cursor() as cur:
+        for p in result.postings:
+            cur.execute(
+                "SELECT content_hash, closed_at FROM raw_postings WHERE source = %s AND external_id = %s", (p.source, p.external_id)
+            )
+            row = cur.fetchone()
+            counts["seen"] += 1
+            if row is None:
+                cur.execute(
+                    "INSERT INTO raw_postings (source, external_id, title, company, location, text, url, published, extra, content_hash, last_seen_run)"
+                    " VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                    (
+                        p.source,
+                        p.external_id,
+                        p.title,
+                        p.company,
+                        p.location,
+                        p.text,
+                        p.url,
+                        p.published,
+                        Jsonb(p.extra),
+                        p.content_hash,
+                        run_id,
+                    ),
+                )
+                counts["inserted"] += 1
+            elif row[0] != p.content_hash or row[1] is not None:
+                cur.execute(
+                    "UPDATE raw_postings SET title=%s, company=%s, location=%s, text=%s, url=%s, published=%s, extra=%s, content_hash=%s,"
+                    " last_changed=now(), last_seen_run=%s, closed_at=NULL WHERE source=%s AND external_id=%s",
+                    (
+                        p.title,
+                        p.company,
+                        p.location,
+                        p.text,
+                        p.url,
+                        p.published,
+                        Jsonb(p.extra),
+                        p.content_hash,
+                        run_id,
+                        p.source,
+                        p.external_id,
+                    ),
+                )
+                counts["updated"] += 1
+            else:
+                cur.execute(
+                    "UPDATE raw_postings SET last_seen_run=%s WHERE source=%s AND external_id=%s AND last_seen_run IS DISTINCT FROM %s",
+                    (run_id, p.source, p.external_id, run_id),
+                )
+                counts["unchanged"] += 1
+        if close_missing and target_prefix is not None:
+            cur.execute(
+                "UPDATE raw_postings SET closed_at = now() WHERE source = %s AND external_id LIKE %s AND closed_at IS NULL AND last_seen_run IS DISTINCT FROM %s",
+                (source, target_prefix + ":%", run_id),
+            )
+            counts["closed"] = cur.rowcount
+        for c in result.changes:
+            cur.execute(
+                "INSERT INTO schema_events (run_id, source, kind, field, example) VALUES (%s,%s,%s,%s,%s)",
+                (run_id, c.source, c.kind, c.field, c.example),
+            )
+        counts["skipped"] = result.skipped
+        cur.execute(
+            "UPDATE runs SET status='ok', finished_at=now(), seen=%s, inserted=%s, updated=%s, unchanged=%s, closed=%s, skipped=%s WHERE id=%s",
+            (counts["seen"], counts["inserted"], counts["updated"], counts["unchanged"], counts["closed"], counts["skipped"], run_id),
+        )
+    conn.commit()
+    return counts
+
+
+def fail_run(conn: psycopg.Connection, run_id: int, error: str) -> None:
+    conn.rollback()
+    with conn.cursor() as cur:
+        cur.execute("UPDATE runs SET status='failed', finished_at=now(), error=%s WHERE id=%s", (error[:500], run_id))
+    conn.commit()

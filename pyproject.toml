@@ -20,7 +20,7 @@ where = ["src"]
 testpaths = ["tests"]
 
 [tool.ruff]
-line-length = 140
+line-length = 170
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -30,3 +30,6 @@ select = ["E", "F", "I", "B", "UP"]
 python_version = "3.12"
 files = ["src"]
 strict = true
+
+[tool.setuptools.package-data]
+"radar.sql" = ["*.sql"]
