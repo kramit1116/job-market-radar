@@ -32,3 +32,8 @@
 - M5: search (full text now; pgvector in CI and Kaggle; hashing embedder for tests), nDCG evaluation.
 - M6: FastAPI + Next.js UI with the CV skill-gap in the browser (TypeScript port of the matcher, tested against the Python one).
 - M8: README, CI. Freshness measurement needs real runs.
+
+## Build stage finished (2026-12-15)
+- M4 snapshot (Kaggle, 5,893 postings), labels and results (dedup, skills, seniority/mode/country), M5 search and evaluation, M6 API and UI with Playwright, M7 timing, M8 README and CI.
+- Fixes found by real data: dedup chaining, MinHash speed, job-seeker comments, matcher bugs, country detection, duplicate search results (docs/design.md section 10).
+- Not run: CI on claude/ci (never pushed this stage), docker build. Next: reviewer; then measure stage = optional neural embeddings on Kaggle, human re-check of labels.
