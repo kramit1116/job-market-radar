@@ -1,0 +1,8 @@
+node_modules
+web/node_modules
+web/.next
+.venv
+.git
+__pycache__
+*.egg-info
+data
