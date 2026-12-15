@@ -1,4 +1,4 @@
-"""Accuracy of seniority, work mode and country against hand labels: `python scripts/score_place.py eval/labels/place_seniority.json results/place_seniority_eval.json`."""
+"""Accuracy of seniority, work mode and country against hand labels (labels file, then output file)."""
 
 from __future__ import annotations
 
