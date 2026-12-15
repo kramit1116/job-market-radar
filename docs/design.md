@@ -193,4 +193,29 @@ the CV stays in the browser; what the sample can and cannot say about the job ma
 
 ## 10. What failed
 
-Nothing yet.
+Everything below was found by looking at the first real snapshot (2026-12-15, 5,893 postings from 35 working targets) and the hand labels.
+
+1. **Duplicate clustering chained unrelated roles.** The first MinHash design merged two postings of one company when their text was at least 80% alike.
+   Large companies reuse long boilerplate, and union-find turned chains of near matches into clusters that held different roles (a forward deployed
+   engineer and a finance analyst in one cluster). Measured on 100 hand-labelled pairs: precision 0.45 (95% interval 0.32 to 0.58), recall 1.0. Fix: a pair
+   must also have the same role title once place names, regions, languages and bracketed parts are removed, and levels (senior, principal) and segments
+   (strategic, enterprise) stay in the title. Precision became 1.0 on the same pairs and on a second sample drawn afterwards; recall fell to 0.81 and 0.85
+   (titles such as "Montreal, QC" or "Pre-Sales" without brackets still split true duplicates). The rejected alternative, complete linkage inside clusters,
+   would not have stopped two roles that share a title but differ in text.
+2. **MinHash was too slow.** Hashing every shingle 64 times in Python cost 16.5 ms for a 400-shingle posting; one numpy matrix operation costs 0.5 ms
+   (34 times faster; real postings have more shingles, so the gap is larger). Clustering all 5,864 postings now takes 11 s (`results/pipeline_timing.json`).
+   Signatures changed, so the dedup version was bumped and clusters rebuilt, which is what versions are for. The slowest stage is now skill extraction, 66 s
+   for 5,864 postings (11 ms each), left as is.
+3. **Job seekers in a hiring thread.** The first snapshot held 29 Hacker News comments from people offering themselves (location, skills, contact line),
+   which is personal data this project must not keep. Fixed in two places: the adapter keeps only comments that follow the "Company | Role | Location"
+   convention and have no seeker cue, and snapshots loaded from disk pass the same filter, so an old snapshot cannot bring them back. The cost: a real
+   posting that does not use the convention is lost.
+4. **Skill extraction.** "R" matched inside "Résumé"; links such as `github.com/...` produced "Git"; "MongoDB is built for change" in MongoDB's own postings
+   produced the skill MongoDB; "Go and TypeScript required" was missed. Fixed with tests (matcher version 3). Measured first-pass F1 0.92, after the fixes 0.95
+   on the same 50 postings, which is **not** an independent figure because the fixes were made after seeing those errors.
+5. **Country detection** missed most Hacker News postings (no location field) and US state codes. Accuracy 0.64 first pass, 0.90 after the fix (same caveat).
+6. **Search returned the same posting several times** until results were restricted to one posting for each duplicate group.
+7. **The first three real fetches behaved as modelled**: all four API shapes matched the pydantic models written from documentation; only unknown fields appeared
+   (Greenhouse `education`, `application_deadline`, AI disclaimer fields; Ashby `workplaceType`). Each was reviewed; Ashby's is now used for work mode.
+8. **Not done:** a neural embedding model (the vector method uses word hashing, so "vector" here means "bag of words and bigrams"), a second labeller, a schedule that
+   ran for days (freshness is the pipeline's processing time, not a measured publication-to-search delay), GeoNames, the LLM extractor comparison.

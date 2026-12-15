@@ -1,7 +1,7 @@
 {
  "name": "pipeline_timing",
- "date": "2026-12-15T05:31:44+00:00",
- "commit": "82e0c7b",
+ "date": "2026-12-15T05:35:12+00:00",
+ "commit": "ed41d5e",
  "snapshot": "20261215T050717Z",
  "postings": 5864,
  "hardware": {
@@ -10,16 +10,16 @@
   "note": "4 shared cores, local Postgres 16"
  },
  "seconds": {
-  "load_greenhouse": 8.46,
-  "load_lever": 0.52,
-  "load_ashby": 2.02,
-  "load_hn": 0.12,
-  "load_all": 11.12,
-  "derived": 66.84,
-  "clusters": 11.23,
-  "embeddings": 10.06
+  "load_greenhouse": 9.41,
+  "load_lever": 0.64,
+  "load_ashby": 2.17,
+  "load_hn": 0.13,
+  "load_all": 12.35,
+  "derived": 66.03,
+  "clusters": 10.97,
+  "embeddings": 9.77
  },
- "postings_per_second_to_searchable": 59.1,
+ "postings_per_second_to_searchable": 59.2,
  "quality_checks_last_run": [
   {
    "name": "run finished ok",
@@ -38,8 +38,8 @@
   },
   {
    "name": "share of postings without a country or mode",
-   "ok": false,
-   "detail": "197/197"
+   "ok": true,
+   "detail": "46/197"
   },
   {
    "name": "title, url and text present",
