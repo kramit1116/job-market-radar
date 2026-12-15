@@ -15,7 +15,7 @@ def connect(dsn: str) -> psycopg.Connection:
 
 def migrate(conn: psycopg.Connection) -> None:
     with conn.cursor() as cur:
-        for name, marker in (("001_core.sql", "public.raw_postings"), ("002_derived.sql", "public.derived")):
+        for name, marker in (("001_core.sql", "public.raw_postings"), ("002_derived.sql", "public.derived"), ("003_search.sql", "public.embeddings")):
             cur.execute("SELECT to_regclass(%s)", (marker,))
             row = cur.fetchone()
             if not (row and row[0]):
