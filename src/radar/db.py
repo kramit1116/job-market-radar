@@ -6,6 +6,7 @@ from importlib import resources
 import psycopg
 from psycopg.types.json import Jsonb
 
+from radar import log
 from radar.model import FetchResult
 
 
@@ -89,11 +90,18 @@ def store(conn: psycopg.Connection, run_id: int, source: str, target_prefix: str
                 )
                 counts["unchanged"] += 1
         if close_missing and target_prefix is not None:
-            cur.execute(
-                "UPDATE raw_postings SET closed_at = now() WHERE source = %s AND external_id LIKE %s AND closed_at IS NULL AND last_seen_run IS DISTINCT FROM %s",
-                (source, target_prefix + ":%", run_id),
-            )
-            counts["closed"] = cur.rowcount
+            why = unsafe_to_close(cur, source, target_prefix, run_id, counts["seen"], result)
+            if why is None:
+                # compare the prefix literally: LIKE would read `_` and `%` in a board name as wildcards
+                cur.execute(
+                    "UPDATE raw_postings SET closed_at = now() WHERE source = %s AND left(external_id, length(%s) + 1) = %s || ':'"
+                    " AND closed_at IS NULL AND last_seen_run IS DISTINCT FROM %s",
+                    (source, target_prefix, target_prefix, run_id),
+                )
+                counts["closed"] = cur.rowcount
+            else:
+                counts["close_refused"] = 1
+                log.event("close_refused", source=source, target=target_prefix, run=run_id, reason=why)
         for c in result.changes:
             cur.execute(
                 "INSERT INTO schema_events (run_id, source, kind, field, example) VALUES (%s,%s,%s,%s,%s)",
@@ -106,6 +114,29 @@ def store(conn: psycopg.Connection, run_id: int, source: str, target_prefix: str
         )
     conn.commit()
     return counts
+
+
+MIN_VOLUME_RATIO = 0.5
+
+
+def unsafe_to_close(cur: psycopg.Cursor, source: str, target: str, run_id: int, seen: int, result: FetchResult) -> str | None:
+    """Why a listing must not be taken as "everything else was taken down", or None when closing is safe.
+
+    A broken fetch (a changed response shape, an empty answer, a fraction of the usual size) looks exactly like a board
+    that removed all its postings, and closing on it would hide the whole board until the next good run.
+    """
+    if any(c.kind in ("bad_type", "missing_field") and c.field in ("<root>", "jobs") for c in result.changes):
+        return "the response did not have the expected shape"
+    if seen == 0 and result.changes:
+        return "no posting could be read and the source reported schema changes"
+    cur.execute(
+        "SELECT avg(seen), count(*) FROM (SELECT seen FROM runs WHERE source=%s AND target=%s AND status='ok' AND id <> %s ORDER BY id DESC LIMIT 5) h",
+        (source, target, run_id),
+    )
+    avg, n = cur.fetchone() or (None, 0)
+    if n and avg is not None and seen < float(avg) * MIN_VOLUME_RATIO:
+        return f"{seen} postings now against {float(avg):.0f} on average over the last {n} runs"
+    return None
 
 
 def fail_run(conn: psycopg.Connection, run_id: int, error: str) -> None:

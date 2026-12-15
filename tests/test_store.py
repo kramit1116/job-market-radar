@@ -70,3 +70,53 @@ def test_no_personal_data_reaches_the_database(conn) -> None:  # type: ignore[no
     text = conn.execute("SELECT text FROM raw_postings").fetchone()[0]
     for bad in ("jane@", "Jane Doe", "555 0134", "linkedin.com/in/jane"):
         assert bad not in text
+
+
+def _lever_postings(n: int, target: str = "acme") -> list:  # type: ignore[type-arg]
+    from radar.model import RawPosting
+
+    return [
+        RawPosting(source="lever", external_id=f"{target}:{i}", title=f"Engineer {i}", company=target, location="", text="x", url=f"https://x.test/{target}/{i}", published=None)
+        for i in range(n)
+    ]
+
+
+def test_a_broken_fetch_closes_nothing(conn) -> None:  # type: ignore[no-untyped-def]
+    from radar import db
+    from radar.model import FetchResult, SchemaChange
+
+    run = db.start_run(conn, "lever", "acme")
+    db.store(conn, run, "lever", "acme", FetchResult(postings=_lever_postings(10)), close_missing=True)
+    run2 = db.start_run(conn, "lever", "acme")
+    broken = FetchResult(changes=[SchemaChange("lever", "bad_type", "<root>", "{}")])
+    counts = db.store(conn, run2, "lever", "acme", broken, close_missing=True)
+    assert counts["closed"] == 0 and counts["close_refused"] == 1
+    assert conn.execute("SELECT count(*) FROM raw_postings WHERE closed_at IS NOT NULL").fetchone()[0] == 0
+
+
+def test_a_listing_far_below_history_closes_nothing_but_a_normal_one_does(conn) -> None:  # type: ignore[no-untyped-def]
+    from radar import db
+    from radar.model import FetchResult
+
+    for _ in range(2):
+        run = db.start_run(conn, "lever", "acme")
+        db.store(conn, run, "lever", "acme", FetchResult(postings=_lever_postings(10)), close_missing=True)
+    run = db.start_run(conn, "lever", "acme")
+    counts = db.store(conn, run, "lever", "acme", FetchResult(postings=_lever_postings(2)), close_missing=True)
+    assert counts["closed"] == 0  # 2 against an average of 10
+    run = db.start_run(conn, "lever", "acme")
+    counts = db.store(conn, run, "lever", "acme", FetchResult(postings=_lever_postings(8)), close_missing=True)
+    assert counts["closed"] == 2  # the 8 that are listed stay open, the 2 that are gone close
+
+
+def test_board_names_are_not_patterns(conn) -> None:  # type: ignore[no-untyped-def]
+    from radar import db
+    from radar.model import FetchResult
+
+    run = db.start_run(conn, "lever", "acmexco")
+    db.store(conn, run, "lever", "acmexco", FetchResult(postings=_lever_postings(3, "acmexco")), close_missing=True)
+    run = db.start_run(conn, "lever", "acme_co")
+    db.store(conn, run, "lever", "acme_co", FetchResult(postings=_lever_postings(1, "acme_co")), close_missing=True)
+    run = db.start_run(conn, "lever", "acme_co")
+    db.store(conn, run, "lever", "acme_co", FetchResult(postings=_lever_postings(1, "acme_co")), close_missing=True)
+    assert conn.execute("SELECT count(*) FROM raw_postings WHERE external_id LIKE 'acmexco:%' AND closed_at IS NOT NULL").fetchone()[0] == 0
