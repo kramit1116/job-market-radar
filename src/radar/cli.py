@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
 
 import psycopg
 
-from radar import analytics, db, demo, process, quality, search, snapshot
+from radar import analytics, db, demo, log, process, quality, search, snapshot, worker
 from radar.embed import HashingEmbedder
+from radar.http import PoliteClient
 from radar.model import FetchResult, RawPosting
 
 
@@ -40,7 +42,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("load-demo")
     sub.add_parser("process")
     sub.add_parser("report")
+    w = sub.add_parser("worker", help="run the scheduler: fetch due sources, process, check; repeat")
+    w.add_argument("--config", default="kaggle/snapshot/config.json", help="JSON {source: [targets]} to seed jobs from")
+    w.add_argument("--every", default="6 hours", help="interval for ATS boards (hn uses 12 hours)")
+    w.add_argument("--sleep", type=float, default=60.0, help="seconds between passes")
+    w.add_argument("--once", action="store_true", help="one pass, then exit")
     a = ap.parse_args(argv)
+    log.setup()
     conn = db.connect(dsn())
     db.migrate(conn)
     if a.cmd == "migrate":
@@ -57,6 +65,12 @@ def main(argv: list[str] | None = None) -> int:
         print(build_derived(conn))
     elif a.cmd == "process":
         print(build_derived(conn))
+    elif a.cmd == "worker":
+        config = json.loads(Path(a.config).read_text())
+        n = worker.seed_jobs(conn, config, {"greenhouse": a.every, "lever": a.every, "ashby": a.every, "hn": "12 hours"})
+        clients = {s: PoliteClient(min_gap=0.5 if s == "hn" else 1.0) for s in ("greenhouse", "lever", "ashby", "hn")}
+        log.event("worker_started", targets=n, once=a.once)
+        worker.serve(conn, snapshot.adapters(clients), {"greenhouse", "lever", "ashby"}, sleep=a.sleep, once=a.once)
     elif a.cmd == "report":
         row = conn.execute("SELECT max(id) FROM runs").fetchone()
         if not row or row[0] is None:

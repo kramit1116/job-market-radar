@@ -16,7 +16,13 @@ def connect(dsn: str) -> psycopg.Connection:
 
 def migrate(conn: psycopg.Connection) -> None:
     with conn.cursor() as cur:
-        for name, marker in (("001_core.sql", "public.raw_postings"), ("002_derived.sql", "public.derived"), ("003_search.sql", "public.embeddings")):
+        steps = (
+            ("001_core.sql", "public.raw_postings"),
+            ("002_derived.sql", "public.derived"),
+            ("003_search.sql", "public.embeddings"),
+            ("004_job_lease.sql", "public.jobs_state_next"),
+        )
+        for name, marker in steps:
             cur.execute("SELECT to_regclass(%s)", (marker,))
             row = cur.fetchone()
             if not (row and row[0]):
@@ -107,6 +113,8 @@ def store(conn: psycopg.Connection, run_id: int, source: str, target_prefix: str
                 "INSERT INTO schema_events (run_id, source, kind, field, example) VALUES (%s,%s,%s,%s,%s)",
                 (run_id, c.source, c.kind, c.field, c.example),
             )
+        for c in result.changes:
+            log.event("schema_change", run=run_id, source=c.source, kind=c.kind, field=c.field)
         counts["skipped"] = result.skipped
         cur.execute(
             "UPDATE runs SET status='ok', finished_at=now(), seen=%s, inserted=%s, updated=%s, unchanged=%s, closed=%s, skipped=%s WHERE id=%s",
