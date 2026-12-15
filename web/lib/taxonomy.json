@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "skills": [
   {
    "name": "Python",
@@ -75,7 +75,15 @@
     "services",
     "engineer",
     "developer",
-    "golang"
+    "golang",
+    "typescript",
+    "javascript",
+    "c#",
+    "c++",
+    "node.js",
+    "linux",
+    "aws",
+    "required"
    ]
   },
   {
@@ -451,7 +459,9 @@
    "aliases": [
     "machine learning",
     "ml engineer",
-    "ml models"
+    "ml models",
+    "ai/ml",
+    "ml/ai"
    ],
    "category": "ml"
   },

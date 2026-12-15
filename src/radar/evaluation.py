@@ -149,7 +149,8 @@ def dedup_scores(labelled: Iterable[Mapping[str, object]], same_cluster: Mapping
 # --- the text the skill labels refer to ------------------------------------------------------------------------------------------------
 
 _BOILERPLATE = re.compile(
-    r"equal opportunity|accommodation|pay transparency|polygraph|export control|privacy|salary range|base pay|compensation|benefits|401|candidate privacy|protected by|without regard",
+    r"equal opportunity|accommodation|pay transparency|polygraph|export control|privacy|salary range|base pay"
+    r"|compensation|benefits|401|candidate privacy|protected by|without regard",
     re.I,
 )
 _MARKER = re.compile(r"responsibilit|requirement|qualification|what you|you will|you have|looking for|about you|minimum|preferred|must have|tech stack|stack:", re.I)

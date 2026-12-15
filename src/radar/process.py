@@ -22,14 +22,14 @@ def process_derived(conn: psycopg.Connection, tax: skills.Taxonomy | None = None
     n = 0
     with conn.cursor() as cur:
         cur.execute(
-            "SELECT r.source, r.external_id, r.title, r.text, r.location FROM raw_postings r LEFT JOIN derived d USING (source, external_id)"
+            "SELECT r.source, r.external_id, r.title, r.text, r.location, r.company FROM raw_postings r LEFT JOIN derived d USING (source, external_id)"
             " WHERE d.source IS NULL OR d.versions <> %s::jsonb OR d.computed_at < r.last_changed",
             (json.dumps(want),),
         )
-        for source, ext, title, text, loc in cur.fetchall():
+        for source, ext, title, text, loc, company in cur.fetchall():
             sen = seniority.classify(title, text)
             place = location.classify(loc, title, text)
-            found = skills.extract(f"{title}\n{text}", tax)
+            found = skills.extract(f"{title}\n{text}", tax, company, title)
             cur.execute(
                 "INSERT INTO derived (source, external_id, skills, seniority, seniority_basis, work_mode, country, versions) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)"
                 " ON CONFLICT (source, external_id) DO UPDATE SET skills=EXCLUDED.skills, seniority=EXCLUDED.seniority, seniority_basis=EXCLUDED.seniority_basis,"

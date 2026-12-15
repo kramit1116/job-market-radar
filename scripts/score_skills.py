@@ -22,9 +22,9 @@ def main(labels: str, out: str) -> None:
     sources: dict[str, str] = {}
     for key, labelled in data["labels"].items():
         source, ext = key.split(":", 1)
-        title, text = conn.execute("SELECT title, text FROM raw_postings WHERE source=%s AND external_id=%s", (source, ext)).fetchone()
+        title, text, company = conn.execute("SELECT title, text, company FROM raw_postings WHERE source=%s AND external_id=%s", (source, ext)).fetchone()
         gold[key] = set(labelled)
-        pred[key] = set(skills.extract(f"{title}\n{evaluation.excerpt(text)}", tax))
+        pred[key] = set(skills.extract(f"{title}\n{evaluation.excerpt(text)}", tax, company, title))
         sources[key] = source
     overall = evaluation.set_prf(gold, pred)
     cats = sorted(set(category.values()))

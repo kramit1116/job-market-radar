@@ -1,4 +1,4 @@
-// TypeScript port of radar/skills.py (matcher version 2). It runs in the browser so a pasted CV never leaves the page.
+// TypeScript port of radar/skills.py (matcher version 3). It runs in the browser so a pasted CV never leaves the page.
 // tests/matcher.parity.test.ts checks it gives the same answer as the Python matcher on tests/fixtures/matcher_corpus.json.
 // Known difference: Python indexes strings by code point, JS by UTF-16 unit, so a window around an astral character
 // (an emoji) can be one unit wider here. The deny-phrase window is 12 characters, so this can only matter next to an emoji.
@@ -82,7 +82,11 @@ export function buildMatcher(tax: TaxonomyData): Matcher {
     return false;
   }
 
-  function extract(text: string): string[] {
+  // Web addresses are links, not skills ("github.com/..."). Same pattern as radar/skills.py.
+  const URL_RE = /https?:\/\/\S+|www\.\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|io|ai|dev)\b(?:\/\S*)?/gi;
+
+  function extract(raw: string): string[] {
+    const text = raw.replace(URL_RE, " ");
     const ws = words(text);
     const lowered = text.toLowerCase();
     const found = new Set<string>();

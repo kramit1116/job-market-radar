@@ -55,7 +55,7 @@ def test_taxonomy_is_consistent() -> None:
     from radar.skills import default_taxonomy
 
     tax = default_taxonomy()
-    assert tax.version == 1 and len(tax.skills) >= 60
+    assert tax.version == 2 and len(tax.skills) >= 60
     assert all(s.aliases or s.ambiguous for s in tax.skills)
     assert all(s.context for s in tax.skills if s.ambiguous)
 
@@ -63,3 +63,21 @@ def test_taxonomy_is_consistent() -> None:
 def test_a_letter_inside_an_accented_word_is_not_the_language_r() -> None:
     assert "R" not in extract("Résumé: développeur Python, Kubernetes, data analysis")
     assert "R" in extract("Statistics, R and ggplot2 for analysis")
+
+
+def test_urls_are_not_skills_but_words_next_to_them_still_are() -> None:
+    assert extract("Profile: github.com/someone/repo and https://gitlab.com/x. Skills: Python.") == ["Python"]
+    assert extract("Portfolio www.example.com/python-projects; I know Docker.") == ["Docker"]
+    assert extract("Node.js and ASP.NET") == ["Node.js", ".NET"]  # ".js" and ".net" are not web addresses
+
+
+def test_an_employers_own_name_is_not_a_skill_unless_the_title_says_so() -> None:
+    text = "MongoDB is built for change. You will build services in Python."
+    assert extract(text, employer="MongoDB", title="Software Engineer") == ["Python"]
+    assert "MongoDB" in extract(text, employer="MongoDB", title="MongoDB Kernel Engineer")
+    assert "MongoDB" in extract(text)  # another employer's posting: a real requirement
+
+
+def test_go_is_found_next_to_other_languages() -> None:
+    assert "Go" in extract("Strong software engineering skills (Go and Typescript required)")
+    assert "Go" not in extract("Time to go to market with TypeScript")

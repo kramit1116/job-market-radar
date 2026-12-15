@@ -1,0 +1,344 @@
+{
+ "name": "skills",
+ "date": "2026-12-15T05:26:37+00:00",
+ "commit": "42b6240",
+ "snapshot": "20261215T050717Z",
+ "labeller": "AI model (build agent), see docs/labelling.md",
+ "matcher_version": 3,
+ "taxonomy_version": 2,
+ "postings": 50,
+ "postings_with_any_label": 22,
+ "micro": {
+  "precision": 0.9186046511627907,
+  "recall": 0.9875,
+  "f1": 0.9518072289156626,
+  "tp": 79,
+  "fp": 7,
+  "fn": 1,
+  "n_gold": 80
+ },
+ "per_category": {
+  "api": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0
+  },
+  "cloud": {
+   "precision": 0.7272727272727273,
+   "recall": 1.0,
+   "f1": 0.8421052631578948,
+   "tp": 8,
+   "fp": 3,
+   "fn": 0
+  },
+  "data": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0
+  },
+  "database": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0
+  },
+  "framework": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 7,
+   "fp": 0,
+   "fn": 0
+  },
+  "infrastructure": {
+   "precision": 1.0,
+   "recall": 0.9,
+   "f1": 0.9473684210526316,
+   "tp": 9,
+   "fp": 0,
+   "fn": 1
+  },
+  "language": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 32,
+   "fp": 0,
+   "fn": 0
+  },
+  "ml": {
+   "precision": 0.8181818181818182,
+   "recall": 1.0,
+   "f1": 0.9,
+   "tp": 9,
+   "fp": 2,
+   "fn": 0
+  },
+  "practice": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0
+  },
+  "tool": {
+   "precision": 0.3333333333333333,
+   "recall": 1.0,
+   "f1": 0.5,
+   "tp": 1,
+   "fp": 2,
+   "fn": 0
+  }
+ },
+ "per_source": {
+  "ashby": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 19,
+   "fp": 0,
+   "fn": 0
+  },
+  "greenhouse": {
+   "precision": 0.8928571428571429,
+   "recall": 1.0,
+   "f1": 0.9433962264150945,
+   "tp": 25,
+   "fp": 3,
+   "fn": 0
+  },
+  "hn": {
+   "precision": 0.8947368421052632,
+   "recall": 0.9714285714285714,
+   "f1": 0.9315068493150684,
+   "tp": 34,
+   "fp": 4,
+   "fn": 1
+  },
+  "lever": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0
+  }
+ },
+ "errors_by_skill": {
+  "Machine learning": {
+   "missed": 0,
+   "extra": 2,
+   "correct": 2
+  },
+  "Git": {
+   "missed": 0,
+   "extra": 2,
+   "correct": 1
+  },
+  "Azure": {
+   "missed": 0,
+   "extra": 1,
+   "correct": 2
+  },
+  "GCP": {
+   "missed": 0,
+   "extra": 1,
+   "correct": 2
+  },
+  "AWS": {
+   "missed": 0,
+   "extra": 1,
+   "correct": 4
+  },
+  "CI/CD": {
+   "missed": 1,
+   "extra": 0,
+   "correct": 4
+  },
+  "Elasticsearch": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Distributed systems": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 3
+  },
+  "Java": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 2
+  },
+  "SQL": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 5
+  },
+  "LLMs": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 5
+  },
+  "C#": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "React": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 4
+  },
+  "Go": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 3
+  },
+  "C++": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "JavaScript": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 4
+  },
+  "TypeScript": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 10
+  },
+  "Python": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 6
+  },
+  "Terraform": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "BigQuery": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Spark": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "MLOps": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Kubernetes": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 2
+  },
+  "PostgreSQL": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 4
+  },
+  "REST": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Linux": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Node.js": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Snowflake": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Docker": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Computer vision": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "GraphQL": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Vue": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  },
+  "Django": {
+   "missed": 0,
+   "extra": 0,
+   "correct": 1
+  }
+ },
+ "disagreements": [
+  {
+   "posting": "greenhouse:mongodb:8205437",
+   "missed": [],
+   "extra": [
+    "AWS",
+    "Azure",
+    "GCP"
+   ]
+  },
+  {
+   "posting": "hn:50731465",
+   "missed": [],
+   "extra": [
+    "Git"
+   ]
+  },
+  {
+   "posting": "hn:50893107",
+   "missed": [
+    "CI/CD"
+   ],
+   "extra": [
+    "Git"
+   ]
+  },
+  {
+   "posting": "hn:50717006",
+   "missed": [],
+   "extra": [
+    "Machine learning"
+   ]
+  },
+  {
+   "posting": "hn:50721436",
+   "missed": [],
+   "extra": [
+    "Machine learning"
+   ]
+  }
+ ]
+}

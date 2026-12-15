@@ -49,6 +49,10 @@ TEXTS = [
     "Swift programming and the Swift suite of tools; fast like a swift.",
     "Join the R team: R for statistical modelling, SAS and SPSS.",
     "Plan C and option C are not skills; Rust never sleeps; the rust on the car.",
+    "Profile: github.com/someone/repo and https://gitlab.com/x. Skills: Python.",
+    "Portfolio www.example.com/python-projects; I know Docker.",
+    "Backend: Go and TypeScript required; AI/ML experience a plus.",
+    "Node.js and ASP.NET with next.js docs at nextjs.dev",
 ]
 
 

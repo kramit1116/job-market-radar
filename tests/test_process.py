@@ -30,7 +30,7 @@ def test_a_new_taxonomy_version_rebuilds_derived_rows(conn: psycopg.Connection) 
     newer = skills.Taxonomy(tax.version + 1, [s for s in tax.skills if s.name != "Kubernetes"], [(s, p) for s, p in tax.patterns if s.name != "Kubernetes"])
     assert process.process_derived(conn, newer) == 1
     row = conn.execute("SELECT skills, versions->>'taxonomy' FROM derived").fetchone()
-    assert row == (["Python", "PostgreSQL"], "2")
+    assert row == (["Python", "PostgreSQL"], "3")
 
 
 def test_a_changed_posting_is_reprocessed(conn: psycopg.Connection) -> None:

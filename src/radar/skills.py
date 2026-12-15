@@ -12,7 +12,7 @@ from typing import Any
 
 import yaml
 
-MATCHER_VERSION = 2  # 2: a one-letter name next to an accented letter ("Résumé" splits into R and sum) is not a hit
+MATCHER_VERSION = 3  # 2: a one-letter name next to an accented letter is not a hit; 3: URLs are ignored, an employer's own name is not a skill unless in the title
 CONTEXT_WINDOW = 8  # tokens on each side
 _TOKEN = re.compile(r"[A-Za-z0-9+#.\-/]+")
 _NOT_AFTER = {
@@ -109,9 +109,17 @@ def _ambiguous_hits(skill: Skill, text: str, words: list[tuple[str, int, int]]) 
     return False
 
 
-def extract(text: str, tax: Taxonomy | None = None) -> list[str]:
-    """Canonical skill names found in the text, in taxonomy order, each once."""
+_URL = re.compile(r"https?://\S+|www\.\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|io|ai|dev)\b(?:/\S*)?", re.I)
+
+
+def extract(text: str, tax: Taxonomy | None = None, employer: str = "", title: str = "") -> list[str]:
+    """Canonical skill names found in the text, in taxonomy order, each once.
+
+    Web addresses are removed first ("github.com/..." is a link, not a skill). `employer`: a skill that is the employer's own name
+    ("MongoDB is built for change" in a MongoDB posting) counts only if the title mentions it.
+    """
     tax = tax or default_taxonomy()
+    text = _URL.sub(" ", text)
     words = _words(text)
     found: dict[str, None] = {}
     lowered = text.lower()
@@ -124,5 +132,10 @@ def extract(text: str, tax: Taxonomy | None = None) -> list[str]:
     for skill in tax.skills:
         if skill.ambiguous and skill.name not in found and _ambiguous_hits(skill, text, words):
             found[skill.name] = None
+    if employer:
+        own = employer.strip().lower()
+        for name in [n for n in found if n.lower() == own]:
+            if name.lower() not in title.lower():
+                del found[name]
     order = {s.name: i for i, s in enumerate(tax.skills)}
     return sorted(found, key=order.__getitem__)

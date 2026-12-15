@@ -1,6 +1,6 @@
 # Curated skill taxonomy for software and data roles. `ambiguous: true` skills match only with a context rule (see radar/skills.py).
 # version is part of every derived row: change it when this file or the matcher changes.
-version: 1
+version: 2
 skills:
   # languages
   - {name: Python, aliases: [python, python3, "python 3"], category: language}
@@ -9,7 +9,7 @@ skills:
   - {name: Java, aliases: [java], category: language, deny: ["java script"]}
   - {name: "C++", aliases: ["c++", cpp], category: language}
   - {name: "C#", aliases: ["c#", csharp], category: language}
-  - {name: Go, aliases: [golang], category: language, ambiguous_alias: ["Go"], context: [backend, microservices, kubernetes, docker, python, rust, java, grpc, concurrency, "programming language", language, services, engineer, developer, golang]}
+  - {name: Go, aliases: [golang], category: language, ambiguous_alias: ["Go"], context: [backend, microservices, kubernetes, docker, python, rust, java, grpc, concurrency, "programming language", language, services, engineer, developer, golang, typescript, javascript, "c#", "c++", node.js, linux, aws, required]}
   - {name: Rust, aliases: [], category: language, ambiguous_alias: ["Rust"], context: [systems, memory, c++, cargo, tokio, wasm, language, engineer, developer, backend, safety, performance]}
   - {name: R, aliases: [], category: language, ambiguous_alias: ["R"], context: [statistics, statistical, ggplot, tidyverse, shiny, data, python, sas, spss, stata, bioconductor, analysis, modelling]}
   - {name: C, aliases: [], category: language, ambiguous_alias: ["C"], context: ["c++", embedded, firmware, linux, kernel, rtos, drivers, systems, "c/c++", microcontrollers]}
@@ -47,7 +47,7 @@ skills:
   - {name: PyTorch, aliases: [pytorch], category: ml}
   - {name: TensorFlow, aliases: [tensorflow], category: ml}
   - {name: scikit-learn, aliases: [scikit-learn, sklearn], category: ml}
-  - {name: "Machine learning", aliases: ["machine learning", "ml engineer", "ml models"], category: ml}
+  - {name: "Machine learning", aliases: ["machine learning", "ml engineer", "ml models", "ai/ml", "ml/ai"], category: ml}
   - {name: "Deep learning", aliases: ["deep learning"], category: ml}
   - {name: NLP, aliases: ["natural language processing", nlp], category: ml}
   - {name: LLMs, aliases: ["large language model", "large language models", llm, llms, "generative ai", genai], category: ml}

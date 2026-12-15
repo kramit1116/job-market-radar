@@ -1,6 +1,6 @@
 {
- "taxonomy_version": 1,
- "matcher_version": 2,
+ "taxonomy_version": 2,
+ "matcher_version": 3,
  "cases": [
   {
    "text": "Senior Backend Engineer. Python, PostgreSQL and Kubernetes.",
@@ -237,6 +237,33 @@
   {
    "text": "Plan C and option C are not skills; Rust never sleeps; the rust on the car.",
    "skills": []
+  },
+  {
+   "text": "Profile: github.com/someone/repo and https://gitlab.com/x. Skills: Python.",
+   "skills": [
+    "Python"
+   ]
+  },
+  {
+   "text": "Portfolio www.example.com/python-projects; I know Docker.",
+   "skills": [
+    "Docker"
+   ]
+  },
+  {
+   "text": "Backend: Go and TypeScript required; AI/ML experience a plus.",
+   "skills": [
+    "TypeScript",
+    "Go",
+    "Machine learning"
+   ]
+  },
+  {
+   "text": "Node.js and ASP.NET with next.js docs at nextjs.dev",
+   "skills": [
+    "Node.js",
+    ".NET"
+   ]
   }
  ]
 }
