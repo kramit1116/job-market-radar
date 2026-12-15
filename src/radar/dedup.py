@@ -59,8 +59,8 @@ def clusters(docs: Sequence[Doc], threshold: float = THRESHOLD) -> list[list[str
     buckets: dict[tuple[int, tuple[int, ...]], list[str]] = defaultdict(list)
     rows = PERMS // BANDS
     for k, s in sig.items():
-        for b in range(BANDS):
-            buckets[(b, s[b * rows : (b + 1) * rows])].append(k)
+        for band in range(BANDS):
+            buckets[(band, s[band * rows : (band + 1) * rows])].append(k)
     parent = {d.key: d.key for d in docs}
 
     def find(x: str) -> str:

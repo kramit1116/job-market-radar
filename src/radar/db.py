@@ -14,13 +14,12 @@ def connect(dsn: str) -> psycopg.Connection:
 
 
 def migrate(conn: psycopg.Connection) -> None:
-    sql = resources.files("radar.sql").joinpath("001_core.sql").read_text()
     with conn.cursor() as cur:
-        cur.execute("SELECT to_regclass('public.raw_postings')")
-        row = cur.fetchone()
-        if row and row[0]:
-            return
-        cur.execute(sql)
+        for name, marker in (("001_core.sql", "public.raw_postings"), ("002_derived.sql", "public.derived")):
+            cur.execute("SELECT to_regclass(%s)", (marker,))
+            row = cur.fetchone()
+            if not (row and row[0]):
+                cur.execute(resources.files("radar.sql").joinpath(name).read_text())
     conn.commit()
 
 
