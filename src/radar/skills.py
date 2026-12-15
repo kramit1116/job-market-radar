@@ -139,3 +139,13 @@ def extract(text: str, tax: Taxonomy | None = None, employer: str = "", title: s
                 del found[name]
     order = {s.name: i for i, s in enumerate(tax.skills)}
     return sorted(found, key=order.__getitem__)
+
+
+def resolve_skill(name: str, tax: Taxonomy | None = None) -> str | None:
+    """The canonical skill name for a name or alias in any letter case, or None when the taxonomy does not know it."""
+    tax = tax or default_taxonomy()
+    wanted = name.strip().lower()
+    for skill in tax.skills:
+        if wanted == skill.name.lower() or wanted in skill.aliases:
+            return skill.name
+    return None

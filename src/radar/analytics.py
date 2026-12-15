@@ -81,3 +81,15 @@ def sources_status(conn: psycopg.Connection) -> list[dict[str, Any]]:
         "SELECT source, count(*) FILTER (WHERE closed_at IS NULL) AS open, count(*) AS total, max(first_seen) AS newest FROM raw_postings GROUP BY source ORDER BY source"
     )
     return [{"source": s, "open": int(o), "total": int(t), "newest_seen": n.isoformat() if n else None} for s, o, t, n in cur.fetchall()]
+
+
+def source_gauges(conn: psycopg.Connection) -> dict[str, Any]:
+    """For /metrics: open postings and the age of the last successful run per source (the honest freshness signal), jobs by state."""
+    cur = conn.execute(
+        "SELECT p.source, p.open, extract(epoch FROM now() - r.last_ok) FROM"
+        " (SELECT source, count(*) FILTER (WHERE closed_at IS NULL) AS open FROM raw_postings GROUP BY source) p"
+        " LEFT JOIN (SELECT source, max(finished_at) AS last_ok FROM runs WHERE status = 'ok' GROUP BY source) r USING (source) ORDER BY p.source"
+    )
+    sources = [{"source": s, "open": int(o), "since_ok": float(a) if a is not None else None} for s, o, a in cur.fetchall()]
+    jobs = {state: int(n) for state, n in conn.execute("SELECT state, count(*) FROM jobs GROUP BY state").fetchall()}
+    return {"sources": sources, "jobs": jobs}

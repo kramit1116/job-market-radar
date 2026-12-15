@@ -67,3 +67,31 @@ def test_cooccurrence_skills_taxonomy_and_sources(client: TestClient) -> None:
 def test_no_endpoint_accepts_a_cv() -> None:
     methods = {m for r in api.create_app(lambda: None).routes for m in (getattr(r, "methods", None) or set())}  # type: ignore[arg-type, return-value]
     assert methods <= {"GET", "HEAD", "OPTIONS"}  # read-only: nothing can receive a CV (or anything else)
+
+
+def test_skill_names_are_case_insensitive_and_unknown_ones_are_404(client: TestClient) -> None:
+    lower = client.get("/api/trends", params={"skill": "python", "min_count": 20}).json()
+    assert lower["skill"] == "Python" and lower["points"][0]["share"] == 0.5
+    assert client.get("/api/cooccurrence", params={"skill": "python"}).json()["with_skill"] > 0
+    r = client.get("/api/trends", params={"skill": "notaskill"})
+    assert r.status_code == 404 and "taxonomy" in r.json()["detail"]
+    assert client.get("/api/cooccurrence", params={"skill": "notaskill"}).status_code == 404
+
+
+def test_metrics_count_requests_and_show_source_gauges(client: TestClient) -> None:
+    client.get("/api/skills")
+    client.get("/api/trends", params={"skill": "nope"})
+    text = client.get("/metrics").text
+    assert 'radar_requests_total{method="GET",route="/api/skills",status="200"} 1' in text
+    assert 'route="/api/trends",status="404"' in text
+    assert "radar_open_postings{source=" in text
+
+
+def test_requests_are_logged_as_json_lines(client: TestClient, caplog: pytest.LogCaptureFixture) -> None:
+    import json
+    import logging
+
+    caplog.set_level(logging.INFO, logger="radar")
+    client.get("/api/skills")
+    lines = [json.loads(r.message) for r in caplog.records if r.name == "radar"]
+    assert lines and lines[-1]["event"] == "request" and lines[-1]["route"] == "/api/skills" and lines[-1]["status"] == 200
