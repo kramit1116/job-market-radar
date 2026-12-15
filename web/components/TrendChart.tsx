@@ -2,7 +2,7 @@ import type { TrendPoint } from "@/lib/api";
 
 /** A line of monthly shares. Every month shows its number of postings; a month under the minimum is marked, not drawn as a share. */
 export default function TrendChart({ points, skill, minCount }: { points: TrendPoint[]; skill: string; minCount: number }) {
-  const W = 640, H = 260, L = 44, R = 12, T = 16, B = 62;
+  const W = 640, H = 260, L = 44, R = 28, T = 16, B = 62;
   const n = points.length;
   const x = (i: number) => (n === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (n - 1));
   const max = Math.max(0.1, ...points.map((p) => p.share ?? 0));
