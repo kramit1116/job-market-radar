@@ -58,3 +58,10 @@ def test_collect_survives_a_failing_target() -> None:
     t = report["targets"]
     assert t["greenhouse:good"]["status"] == "ok" and t["greenhouse:bad"]["status"] == "failed"
     json.dumps(report)  # the report must be serialisable
+
+
+def test_old_snapshots_cannot_bring_in_job_seeker_comments(tmp_path: Path) -> None:
+    seeker = RawPosting("hn", "1", "Location: Berlin", "", "Location: Berlin\nRemote: yes\nWilling to relocate: yes", "https://news.ycombinator.com/item?id=1", None)
+    employer = RawPosting("hn", "2", "Acme | Engineer", "Acme", "Acme | Engineer | Remote\nWe hire.", "https://news.ycombinator.com/item?id=2", None)
+    snapshot.write_parts([seeker, employer], tmp_path)
+    assert [p.external_id for p in snapshot.read_parts(tmp_path)] == ["2"]

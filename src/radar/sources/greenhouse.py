@@ -40,7 +40,11 @@ class Job(BaseModel):
 
 
 # Fields we know exist and deliberately ignore: they would show up as "unknown" otherwise on every run.
-KNOWN_IGNORED = {"internal_job_id", "requisition_id", "metadata", "offices", "data_compliance", "language"}
+# The last six were reported as unknown fields by the first real fetch (2026-12-15) and looked at: none is needed.
+KNOWN_IGNORED = {
+    "internal_job_id", "requisition_id", "metadata", "offices", "data_compliance", "language",
+    "education", "application_deadline", "ai_disclaimer", "include_ai_disclaimer", "ai_opt_out_request_url", "employment",
+}  # fmt: skip
 
 
 def fetch_board(client: PoliteClient, token: str, company: str) -> FetchResult:

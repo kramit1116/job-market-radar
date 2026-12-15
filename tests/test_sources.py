@@ -154,3 +154,12 @@ def test_hn_keeps_top_level_comment_text_only_and_never_the_username() -> None:
     dump = json.dumps([asdict(p) for p in r.postings] + [asdict(c) for c in r.changes], default=str)
     assert "secret_username" not in dump
     assert r.changes == []  # `by` is dropped before validation: no schema event about it
+
+
+def test_hn_comments_from_job_seekers_are_not_kept() -> None:
+    from radar.sources import hn
+
+    assert hn.is_employer_post("Acme | Backend Engineer | Remote\nWe build things.")
+    assert not hn.is_employer_post("SEEKING WORK | Remote | Python\nI am available.")
+    assert not hn.is_employer_post("Location: Berlin\nRemote: yes\nWilling to relocate: yes\nTechnologies: Python")
+    assert not hn.is_employer_post("Hi James,\nI came across your post | and liked it")  # a reply addressed to a person: first line has no "|"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
@@ -46,10 +47,26 @@ def thread_ids(client: PoliteClient, limit: int = 3) -> list[int]:
     return found
 
 
+SEEKER = re.compile(
+    r"seeking work|seeking freelance|willing to relocate|available for hire|looking for (?:a )?(?:job|work|opportunit)|r[ée]sum[ée]\s*/\s*cv|\bcv:|\bresume:|open to (?:full|part)[- ]time",
+    re.I,
+)
+
+
+def is_employer_post(text: str) -> bool:
+    """Keep only comments that follow the "Company | Role | Location" convention and are not people offering themselves.
+
+    Job seekers sometimes post in a hiring thread; their comment describes a person (skills, city, contact), which this project does not store.
+    A real posting that does not use the convention is lost with this rule: a deliberate trade for not keeping personal data.
+    """
+    first = text.split("\n", 1)[0]
+    return "|" in first and not SEEKER.search(text[:600])
+
+
 def parse_comment(item: Item) -> RawPosting | None:
     text = sanitise(item.text or "").text
     first = text.split("\n", 1)[0].strip()
-    if not first:
+    if not first or not is_employer_post(text):
         return None
     parts = [p.strip() for p in first.split("|")]
     company = parts[0][:120] if len(parts) > 1 else ""

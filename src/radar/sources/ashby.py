@@ -26,6 +26,7 @@ class Job(BaseModel):
     employmentType: str | None = None  # noqa: N815
     descriptionPlain: str = ""  # noqa: N815
     isListed: bool = True  # noqa: N815
+    workplaceType: str | None = None  # noqa: N815  # "Remote" / "Hybrid" / "OnSite": seen in the first real fetch, useful for work mode
 
 
 KNOWN_IGNORED = {"descriptionHtml", "applyUrl", "address", "secondaryLocations", "compensation", "shouldDisplayCompensationOnJobPostings"}
@@ -47,7 +48,11 @@ def fetch_board(client: PoliteClient, board: str, display: str) -> FetchResult:
         if j is None or not j.isListed:
             out.skipped += 1
             continue
-        extra = {k: v for k, v in {"department": j.department, "team": j.team, "employment": j.employmentType, "remote": j.isRemote}.items() if v is not None and v != ""}
+        extra = {
+            k: v
+            for k, v in {"department": j.department, "team": j.team, "employment": j.employmentType, "remote": j.isRemote, "workplace": j.workplaceType}.items()
+            if v is not None and v != ""
+        }
         out.postings.append(
             RawPosting(
                 SOURCE,

@@ -151,4 +151,6 @@ def read_parts(directory: Path, verify: bool = True) -> Iterator[RawPosting]:
             raise ValueError(f"checksum mismatch: {part['file']}")
         for line in gzip.decompress(data).decode().splitlines():
             d = json.loads(line)
+            if d["source"] == "hn" and not hn.is_employer_post(d["text"]):
+                continue  # snapshots taken before this rule existed may hold job seekers' comments: never load those
             yield RawPosting(**d)
