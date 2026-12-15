@@ -21,3 +21,14 @@
 - Tests: 31, including "rerunning a window writes nothing new", a 429 with Retry-After, a schema variant raising an event, two workers never sharing a job, and no personal data in the database.
 - The sanitiser test found a real gap while writing the Greenhouse test: bare profile links without a scheme (`linkedin.com/in/...`) were not removed. Fixed with a test.
 - Fixtures are small inline payloads written from the public documentation, not recorded from the real APIs (hosts are blocked here): their shape is an assumption until the first real run (Kaggle snapshot).
+
+## M3 (processors) and M7 (checks) done (2026-12-15)
+- `radar.skills` + `taxonomy/skills.yaml` (68 skills, ambiguous names with context rules), `radar.seniority`, `radar.location` (built-in gazetteer as a stand-in for GeoNames),
+  `radar.dedup` (MinHash 64 permutations, 16 bands, Jaccard 0.8, same company), `radar.process` (derived rows carry processor versions, reprocessing, clusters), `radar.quality` (SQL checks).
+- 93 tests. These are rule tests on invented examples: they show the rules do what they say, not how accurate they are on real postings. Accuracy needs M4 (labelled samples).
+
+## Next
+- M4: Kaggle snapshot kernel (the adapters fetch, sanitise and return compressed parts under 3 MB), then labelled samples and guidelines (`docs/labelling.md`, `eval/labels/`) and `results/processing_eval.json`.
+- M5: search (full text now; pgvector in CI and Kaggle; hashing embedder for tests), nDCG evaluation.
+- M6: FastAPI + Next.js UI with the CV skill-gap in the browser (TypeScript port of the matcher, tested against the Python one).
+- M8: README, CI. Freshness measurement needs real runs.

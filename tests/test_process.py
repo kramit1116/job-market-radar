@@ -1,8 +1,7 @@
 import psycopg
 
-from radar import process, skills
+from radar import db, process, skills
 from radar.model import FetchResult, RawPosting
-from radar import db
 
 
 def add(conn: psycopg.Connection, *postings: RawPosting) -> None:
