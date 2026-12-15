@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+import re
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
@@ -143,3 +144,26 @@ def dedup_scores(labelled: Iterable[Mapping[str, object]], same_cluster: Mapping
         "recall": round(rec, 4),
         "recall_95": [round(rs[25], 4), round(rs[974], 4)],
     }
+
+
+# --- the text the skill labels refer to ------------------------------------------------------------------------------------------------
+
+_BOILERPLATE = re.compile(
+    r"equal opportunity|accommodation|pay transparency|polygraph|export control|privacy|salary range|base pay|compensation|benefits|401|candidate privacy|protected by|without regard",
+    re.I,
+)
+_MARKER = re.compile(r"responsibilit|requirement|qualification|what you|you will|you have|looking for|about you|minimum|preferred|must have|tech stack|stack:", re.I)
+
+
+def excerpt(text: str) -> str:
+    """The part of a posting that was shown to the labeller: whitespace collapsed, legal and pay boilerplate sentences dropped, then the whole text if
+    it is under 1,900 characters, otherwise its first 400 characters plus 1,500 characters from the first requirements-like marker. Labels apply to this
+    excerpt, so the extractor is scored on the same text (a limit: skills mentioned only in the part that was cut are neither labelled nor found)."""
+    flat = re.sub(r"\s+", " ", text)
+    kept = " ".join(s for s in re.split(r"(?<=[.!?]) ", flat) if not _BOILERPLATE.search(s))
+    if len(kept) <= 1900:
+        return kept
+    m = _MARKER.search(kept)
+    if m and m.start() > 400:
+        return kept[:400] + " [...] " + kept[m.start() : m.start() + 1500]
+    return kept[:1900]

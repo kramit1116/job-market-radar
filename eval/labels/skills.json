@@ -1,0 +1,160 @@
+{
+ "snapshot": "20261215T050717Z",
+ "labeller": "AI model (build agent), see docs/labelling.md",
+ "labelled": "2026-12-15",
+ "note": "labels apply to the excerpt defined by radar.evaluation.excerpt, not to the whole posting",
+ "labels": {
+  "greenhouse:elastic:8138559": [
+   "Elasticsearch",
+   "Java",
+   "Distributed systems"
+  ],
+  "greenhouse:cloudflare:8395705": [],
+  "greenhouse:instacart:8477637": [
+   "LLMs",
+   "SQL"
+  ],
+  "greenhouse:databricks:8980004002": [],
+  "greenhouse:mongodb:8205437": [],
+  "greenhouse:mongodb:8313374": [
+   "Java",
+   "Go",
+   "C#",
+   "C++",
+   "JavaScript",
+   "TypeScript",
+   "React"
+  ],
+  "greenhouse:reddit:7961154": [],
+  "greenhouse:discord:8865033002": [],
+  "greenhouse:mongodb:8366703": [
+   "Go",
+   "Python",
+   "TypeScript",
+   "Distributed systems"
+  ],
+  "greenhouse:reddit:7731788": [
+   "Machine learning",
+   "MLOps",
+   "Spark",
+   "BigQuery",
+   "GCP",
+   "Terraform"
+  ],
+  "greenhouse:cloudflare:8434655": [
+   "CI/CD"
+  ],
+  "greenhouse:stripe:8227570": [],
+  "greenhouse:databricks:8756154002": [
+   "LLMs"
+  ],
+  "greenhouse:cloudflare:7525971": [],
+  "greenhouse:mongodb:8438104": [],
+  "greenhouse:databricks:8933544002": [
+   "Machine learning"
+  ],
+  "greenhouse:cloudflare:8237382": [],
+  "greenhouse:mongodb:8383215": [],
+  "greenhouse:datadog:8028422": [],
+  "greenhouse:asana:8194410": [],
+  "ashby:openai:533c0fc9-b773-476d-9f96-a0528efbab0e": [],
+  "ashby:supabase:6b314e83-6617-49fc-8c73-021ebae9a757": [
+   "Go",
+   "TypeScript",
+   "AWS",
+   "GCP",
+   "Azure",
+   "Kubernetes",
+   "Distributed systems",
+   "PostgreSQL"
+  ],
+  "ashby:ramp:7c55aa7c-90a5-46af-9ce7-134fbf370284": [],
+  "ashby:vanta:362c9919-80c9-4c54-8f38-205b48000840": [],
+  "ashby:notion:b2b51423-b2d8-4d87-bc5c-d9cf7ff56432": [],
+  "ashby:replit:08062c98-b99a-4839-ab55-725fadc0c4da": [],
+  "ashby:ramp:6511d68f-b65d-4499-962f-7e2f75eabe3f": [
+   "JavaScript",
+   "TypeScript",
+   "React"
+  ],
+  "ashby:ramp:a13ae586-f4cb-4385-8822-c42b9b54ed74": [
+   "JavaScript",
+   "TypeScript",
+   "React"
+  ],
+  "ashby:supabase:e734d69e-0fc4-4081-8c93-8de0f36f53bc": [
+   "PostgreSQL",
+   "REST",
+   "SQL"
+  ],
+  "ashby:openai:cf1e5c80-f42e-45ab-a937-2a4024b961e1": [
+   "CI/CD",
+   "Kubernetes"
+  ],
+  "lever:wealthfront:97f51038-7c78-4a7d-ae16-e80aa758bf71": [],
+  "lever:palantir:88f8f593-af1f-4d27-9042-454c24a64d3f": [],
+  "lever:palantir:a468565d-8502-4baf-8788-b7ffe233b725": [],
+  "lever:palantir:26e23f5d-083b-45aa-b223-1a6e43d960bf": [
+   "LLMs"
+  ],
+  "lever:palantir:76161763-bafa-4ebb-a2ce-2a25e315b7d7": [],
+  "hn:50731465": [
+   "TypeScript",
+   "JavaScript",
+   "CI/CD",
+   "AWS"
+  ],
+  "hn:50893107": [
+   "Python",
+   "TypeScript",
+   "PostgreSQL",
+   "Linux",
+   "LLMs",
+   "CI/CD"
+  ],
+  "hn:50726705": [],
+  "hn:50717006": [
+   "AWS",
+   "Python",
+   "TypeScript",
+   "LLMs"
+  ],
+  "hn:50751766": [],
+  "hn:50716993": [
+   "TypeScript",
+   "Node.js",
+   "Python",
+   "SQL"
+  ],
+  "hn:50837783": [],
+  "hn:50760453": [
+   "Python",
+   "SQL",
+   "PostgreSQL",
+   "Git",
+   "CI/CD",
+   "Docker",
+   "Snowflake",
+   "AWS",
+   "Azure"
+  ],
+  "hn:50721436": [
+   "Computer vision",
+   "Python"
+  ],
+  "hn:50724841": [],
+  "hn:50840520": [],
+  "hn:50741856": [],
+  "hn:50735983": [
+   "TypeScript",
+   "React",
+   "GraphQL",
+   "SQL"
+  ],
+  "hn:50823862": [
+   "Vue",
+   "Django"
+  ],
+  "hn:50718667": []
+ }
+}
