@@ -74,9 +74,12 @@ def load_taxonomy(path: Path) -> Taxonomy:
     return t
 
 
+TAXONOMY_PATH = Path(__file__).resolve().parents[2] / "taxonomy" / "skills.yaml"
+
+
 @lru_cache(maxsize=1)
 def default_taxonomy() -> Taxonomy:
-    return load_taxonomy(Path(__file__).resolve().parents[2] / "taxonomy" / "skills.yaml")
+    return load_taxonomy(TAXONOMY_PATH)
 
 
 def _words(text: str) -> list[tuple[str, int, int]]:
