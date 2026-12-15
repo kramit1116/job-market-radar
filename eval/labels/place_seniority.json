@@ -1,0 +1,257 @@
+{
+ "snapshot": "20261215T050717Z",
+ "labeller": "AI model (build agent), see docs/labelling.md",
+ "labelled": "2026-12-15",
+ "labels": {
+  "greenhouse:elastic:8138559": {
+   "seniority": "senior",
+   "work_mode": "unknown",
+   "country": "CA"
+  },
+  "greenhouse:cloudflare:8395705": {
+   "seniority": "senior",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "greenhouse:instacart:8477637": {
+   "seniority": "senior",
+   "work_mode": "remote",
+   "country": "CA"
+  },
+  "greenhouse:databricks:8980004002": {
+   "seniority": "director",
+   "work_mode": "unknown",
+   "country": "US"
+  },
+  "greenhouse:mongodb:8205437": {
+   "seniority": "principal",
+   "work_mode": "hybrid",
+   "country": "AU"
+  },
+  "greenhouse:mongodb:8313374": {
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "country": "CA"
+  },
+  "greenhouse:reddit:7961154": {
+   "seniority": "staff",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "greenhouse:discord:8865033002": {
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "greenhouse:mongodb:8366703": {
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "greenhouse:reddit:7731788": {
+   "seniority": "staff",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "greenhouse:cloudflare:8434655": {
+   "seniority": "manager",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "greenhouse:stripe:8227570": {
+   "seniority": "unknown",
+   "work_mode": "onsite",
+   "country": "IN"
+  },
+  "greenhouse:databricks:8756154002": {
+   "seniority": "manager",
+   "work_mode": "unknown",
+   "country": "US"
+  },
+  "greenhouse:cloudflare:7525971": {
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "country": "PT"
+  },
+  "greenhouse:mongodb:8438104": {
+   "seniority": "senior",
+   "work_mode": "onsite",
+   "country": "IE"
+  },
+  "greenhouse:databricks:8933544002": {
+   "seniority": "senior",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "greenhouse:cloudflare:8237382": {
+   "seniority": "senior",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "greenhouse:mongodb:8383215": {
+   "seniority": "manager",
+   "work_mode": "hybrid",
+   "country": "IE"
+  },
+  "greenhouse:datadog:8028422": {
+   "seniority": "senior",
+   "work_mode": "hybrid",
+   "country": "FR"
+  },
+  "greenhouse:asana:8194410": {
+   "seniority": "mid",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "ashby:openai:533c0fc9-b773-476d-9f96-a0528efbab0e": {
+   "seniority": "senior",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "ashby:supabase:6b314e83-6617-49fc-8c73-021ebae9a757": {
+   "seniority": "mid",
+   "work_mode": "remote",
+   "country": ""
+  },
+  "ashby:ramp:7c55aa7c-90a5-46af-9ce7-134fbf370284": {
+   "seniority": "unknown",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "ashby:vanta:362c9919-80c9-4c54-8f38-205b48000840": {
+   "seniority": "senior",
+   "work_mode": "onsite",
+   "country": "GB"
+  },
+  "ashby:notion:b2b51423-b2d8-4d87-bc5c-d9cf7ff56432": {
+   "seniority": "principal",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "ashby:replit:08062c98-b99a-4839-ab55-725fadc0c4da": {
+   "seniority": "unknown",
+   "work_mode": "remote",
+   "country": "GB"
+  },
+  "ashby:ramp:6511d68f-b65d-4499-962f-7e2f75eabe3f": {
+   "seniority": "mid",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "ashby:ramp:a13ae586-f4cb-4385-8822-c42b9b54ed74": {
+   "seniority": "intern",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "ashby:supabase:e734d69e-0fc4-4081-8c93-8de0f36f53bc": {
+   "seniority": "manager",
+   "work_mode": "remote",
+   "country": ""
+  },
+  "ashby:openai:cf1e5c80-f42e-45ab-a937-2a4024b961e1": {
+   "seniority": "unknown",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "lever:wealthfront:97f51038-7c78-4a7d-ae16-e80aa758bf71": {
+   "seniority": "senior",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "lever:palantir:88f8f593-af1f-4d27-9042-454c24a64d3f": {
+   "seniority": "senior",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "lever:palantir:a468565d-8502-4baf-8788-b7ffe233b725": {
+   "seniority": "unknown",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "lever:palantir:26e23f5d-083b-45aa-b223-1a6e43d960bf": {
+   "seniority": "intern",
+   "work_mode": "onsite",
+   "country": "GB"
+  },
+  "lever:palantir:76161763-bafa-4ebb-a2ce-2a25e315b7d7": {
+   "seniority": "junior",
+   "work_mode": "onsite",
+   "country": "GB"
+  },
+  "hn:50731465": {
+   "seniority": "unknown",
+   "work_mode": "unknown",
+   "country": "GB"
+  },
+  "hn:50893107": {
+   "seniority": "unknown",
+   "work_mode": "remote",
+   "country": ""
+  },
+  "hn:50726705": {
+   "seniority": "senior",
+   "work_mode": "hybrid",
+   "country": "GB"
+  },
+  "hn:50717006": {
+   "seniority": "senior",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "hn:50751766": {
+   "seniority": "senior",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "hn:50716993": {
+   "seniority": "unknown",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "hn:50837783": {
+   "seniority": "unknown",
+   "work_mode": "remote",
+   "country": ""
+  },
+  "hn:50760453": {
+   "seniority": "senior",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "hn:50721436": {
+   "seniority": "unknown",
+   "work_mode": "hybrid",
+   "country": "US"
+  },
+  "hn:50724841": {
+   "seniority": "unknown",
+   "work_mode": "remote",
+   "country": ""
+  },
+  "hn:50840520": {
+   "seniority": "unknown",
+   "work_mode": "remote",
+   "country": "BR"
+  },
+  "hn:50741856": {
+   "seniority": "unknown",
+   "work_mode": "remote",
+   "country": "GB"
+  },
+  "hn:50735983": {
+   "seniority": "mid",
+   "work_mode": "onsite",
+   "country": "US"
+  },
+  "hn:50823862": {
+   "seniority": "senior",
+   "work_mode": "remote",
+   "country": "US"
+  },
+  "hn:50718667": {
+   "seniority": "unknown",
+   "work_mode": "hybrid",
+   "country": "US"
+  }
+ }
+}
