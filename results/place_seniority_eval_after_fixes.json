@@ -1,0 +1,111 @@
+{
+ "name": "seniority_work_mode_country",
+ "date": "2026-12-15T05:33:30+00:00",
+ "commit": "82e0c7b",
+ "snapshot": "20261215T050717Z",
+ "labeller": "AI model (build agent), see docs/labelling.md",
+ "versions": {
+  "seniority": 1,
+  "location": 2
+ },
+ "postings": 50,
+ "seniority": {
+  "n": 50.0,
+  "mean": 0.78,
+  "lo": 0.66,
+  "hi": 0.88,
+  "errors": [
+   {
+    "gold": "senior",
+    "predicted": "unknown",
+    "count": 4
+   },
+   {
+    "gold": "mid",
+    "predicted": "senior",
+    "count": 2
+   },
+   {
+    "gold": "mid",
+    "predicted": "unknown",
+    "count": 2
+   },
+   {
+    "gold": "junior",
+    "predicted": "unknown",
+    "count": 1
+   },
+   {
+    "gold": "senior",
+    "predicted": "manager",
+    "count": 1
+   },
+   {
+    "gold": "unknown",
+    "predicted": "manager",
+    "count": 1
+   }
+  ]
+ },
+ "work_mode": {
+  "n": 50.0,
+  "mean": 0.82,
+  "lo": 0.7,
+  "hi": 0.92,
+  "errors": [
+   {
+    "gold": "unknown",
+    "predicted": "remote",
+    "count": 3
+   },
+   {
+    "gold": "hybrid",
+    "predicted": "remote",
+    "count": 2
+   },
+   {
+    "gold": "unknown",
+    "predicted": "onsite",
+    "count": 1
+   },
+   {
+    "gold": "onsite",
+    "predicted": "remote",
+    "count": 1
+   },
+   {
+    "gold": "hybrid",
+    "predicted": "onsite",
+    "count": 1
+   },
+   {
+    "gold": "remote",
+    "predicted": "onsite",
+    "count": 1
+   }
+  ]
+ },
+ "country": {
+  "n": 50.0,
+  "mean": 0.9,
+  "lo": 0.82,
+  "hi": 0.98,
+  "errors": [
+   {
+    "gold": "US",
+    "predicted": "",
+    "count": 3
+   },
+   {
+    "gold": "PT",
+    "predicted": "",
+    "count": 1
+   },
+   {
+    "gold": "BR",
+    "predicted": "US",
+    "count": 1
+   }
+  ]
+ }
+}

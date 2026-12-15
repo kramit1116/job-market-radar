@@ -94,3 +94,13 @@ def test_same_text_but_different_roles_is_not_a_duplicate_and_chains_do_not_form
     ]
     groups = sorted(sorted(g) for g in dedup.clusters(docs))
     assert groups == [["eng", "eng2"], ["fin"]]
+
+
+def test_country_from_us_state_code_title_and_more_places() -> None:
+    from radar import location
+
+    assert location.classify("Austin, TX", "", "").country == "US"
+    assert location.classify("", "Acme | Engineer | London, UK | Full-time", "").country == "GB"  # Hacker News: the place is in the first line
+    assert location.classify("Seoul, South Korea", "", "").country == "KR"
+    assert location.classify("Remote - Everywhere", "", "").country == ""  # no place named: unknown, not guessed
+    assert location.classify("Washington, D.C.", "", "").country == "US"
