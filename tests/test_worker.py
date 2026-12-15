@@ -2,6 +2,7 @@ import psycopg
 
 from radar import worker
 from radar.model import FetchResult, RawPosting
+from tests.conftest import ADMIN
 
 
 def ok_adapter(target: str, params: dict) -> FetchResult:  # type: ignore[type-arg]
@@ -37,7 +38,7 @@ def test_a_failing_source_backs_off_then_is_marked_failed_and_does_not_block_oth
 def test_two_workers_never_take_the_same_job(conn: psycopg.Connection) -> None:
     for i in range(6):
         worker.add_job(conn, "a", f"t{i}", "1 hour")
-    other = psycopg.connect(conn.info.dsn.replace("password=xxx", ""))  # a second connection to the same database
+    other = psycopg.connect(f"{ADMIN} dbname={conn.info.dbname}".replace("dbname=postgres dbname", "dbname"))  # a second connection to the same database
     try:
         first = worker.claim(conn, limit=4)
         second = worker.claim(other, limit=4)
