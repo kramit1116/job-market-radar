@@ -48,7 +48,8 @@ def thread_ids(client: PoliteClient, limit: int = 3) -> list[int]:
 
 
 SEEKER = re.compile(
-    r"seeking work|seeking freelance|willing to relocate|available for hire|looking for (?:a )?(?:job|work|opportunit)|r[ée]sum[ée]\s*/\s*cv|\bcv:|\bresume:|open to (?:full|part)[- ]time",
+    r"seeking work|seeking freelance|willing to relocate|available for hire|looking for (?:a )?(?:job|work|opportunit)"
+    r"|r[ée]sum[ée]\s*/\s*cv|\bcv:|\bresume:|open to (?:full|part)[- ]time",
     re.I,
 )
 
