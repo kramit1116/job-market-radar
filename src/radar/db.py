@@ -33,9 +33,7 @@ def start_run(conn: psycopg.Connection, source: str, target: str) -> int:
     return int(row[0])
 
 
-def store(
-    conn: psycopg.Connection, run_id: int, source: str, target_prefix: str | None, result: FetchResult, close_missing: bool
-) -> Counter[str]:
+def store(conn: psycopg.Connection, run_id: int, source: str, target_prefix: str | None, result: FetchResult, close_missing: bool) -> Counter[str]:
     """Write one fetch. Idempotent: a posting is keyed by (source, external_id) and rewritten only when its content hash changed.
 
     `close_missing`: for sources that list a whole board (ATS), a posting of this board that was not in the listing is marked
@@ -44,9 +42,7 @@ def store(
     counts: Counter[str] = Counter()
     with conn.cursor() as cur:
         for p in result.postings:
-            cur.execute(
-                "SELECT content_hash, closed_at FROM raw_postings WHERE source = %s AND external_id = %s", (p.source, p.external_id)
-            )
+            cur.execute("SELECT content_hash, closed_at FROM raw_postings WHERE source = %s AND external_id = %s", (p.source, p.external_id))
             row = cur.fetchone()
             counts["seen"] += 1
             if row is None:

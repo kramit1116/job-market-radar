@@ -78,9 +78,5 @@ def fetch_company(client: PoliteClient, company: str, display: str) -> FetchResu
             }.items()
             if v
         }
-        out.postings.append(
-            RawPosting(
-                SOURCE, f"{company}:{p.id}", p.text.strip(), display, text, p.hostedUrl, published, p.categories.location or "", extra
-            )
-        )
+        out.postings.append(RawPosting(SOURCE, f"{company}:{p.id}", p.text.strip(), display, text, p.hostedUrl, published, p.categories.location or "", extra))
     return out

@@ -47,11 +47,7 @@ def fetch_board(client: PoliteClient, board: str, display: str) -> FetchResult:
         if j is None or not j.isListed:
             out.skipped += 1
             continue
-        extra = {
-            k: v
-            for k, v in {"department": j.department, "team": j.team, "employment": j.employmentType, "remote": j.isRemote}.items()
-            if v is not None and v != ""
-        }
+        extra = {k: v for k, v in {"department": j.department, "team": j.team, "employment": j.employmentType, "remote": j.isRemote}.items() if v is not None and v != ""}
         out.postings.append(
             RawPosting(
                 SOURCE,

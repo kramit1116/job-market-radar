@@ -15,7 +15,25 @@ import yaml
 MATCHER_VERSION = 1
 CONTEXT_WINDOW = 8  # tokens on each side
 _TOKEN = re.compile(r"[A-Za-z0-9+#.\-/]+")
-_NOT_AFTER = {"series", "plan", "type", "vitamin", "grade", "class", "option", "tier", "hepatitis", "level", "category", "phase", "stage", "round", "part", "section", "vision"}
+_NOT_AFTER = {
+    "series",
+    "plan",
+    "type",
+    "vitamin",
+    "grade",
+    "class",
+    "option",
+    "tier",
+    "hepatitis",
+    "level",
+    "category",
+    "phase",
+    "stage",
+    "round",
+    "part",
+    "section",
+    "vision",
+}
 _NOT_BEFORE = {"to", "live", "above", "beyond", "the", "further", "ahead", "through", "getter", "for", "out", "back", "wild", "forward", "big", "after", "along"}
 
 

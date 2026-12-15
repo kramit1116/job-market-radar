@@ -68,9 +68,7 @@ def finish_failed(conn: psycopg.Connection, job: Job, error: str, max_attempts: 
     conn.commit()
 
 
-def run_once(
-    conn: psycopg.Connection, adapters: dict[str, Adapter], close_missing: set[str], max_attempts: int = 4, base_seconds: int = 60
-) -> list[tuple[Job, str]]:
+def run_once(conn: psycopg.Connection, adapters: dict[str, Adapter], close_missing: set[str], max_attempts: int = 4, base_seconds: int = 60) -> list[tuple[Job, str]]:
     """Claim and run every due job. Returns (job, outcome) pairs, outcome being "ok" or the error text."""
     done: list[tuple[Job, str]] = []
     for job in claim(conn, limit=50):
