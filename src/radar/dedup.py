@@ -8,7 +8,9 @@ from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-VERSION = 1
+import numpy as np
+
+VERSION = 2  # 2: numpy universal-hash MinHash (different signatures, same method)
 PERMS = 64
 BANDS = 16  # 16 bands of 4 rows: a pair with Jaccard s is a candidate with probability 1 - (1 - s^4)^16
 SHINGLE = 3
@@ -28,14 +30,24 @@ def shingles(text: str) -> frozenset[str]:
     return frozenset(" ".join(words[i : i + SHINGLE]) for i in range(len(words) - SHINGLE + 1))
 
 
-def _h(seed: int, s: str) -> int:
-    return int.from_bytes(hashlib.blake2b(s.encode(), digest_size=8, salt=seed.to_bytes(8, "little")).digest(), "little")
+_P = (1 << 31) - 1  # a Mersenne prime: (a * x + b) mod P is a universal hash family; with a, x < 2^31 the product fits in 64 bits
+_rng = np.random.default_rng(20261215)  # fixed: signatures must be the same in every process
+_A = _rng.integers(1, _P, size=PERMS, dtype=np.uint64)
+_B = _rng.integers(0, _P, size=PERMS, dtype=np.uint64)
+
+
+def _base(s: str) -> int:
+    return int.from_bytes(hashlib.blake2b(s.encode(), digest_size=8).digest(), "little") % _P
 
 
 def minhash(sh: frozenset[str]) -> tuple[int, ...]:
+    """One hash per shingle, then PERMS universal hashes of it; the minimum per permutation is the signature (numpy, one matrix operation).
+    The first version hashed every shingle PERMS times in Python and took minutes for a few thousand postings."""
     if not sh:
         return (0,) * PERMS
-    return tuple(min(_h(seed, s) for s in sh) for seed in range(PERMS))
+    x = np.fromiter((_base(s) for s in sh), dtype=np.uint64, count=len(sh))
+    sig = ((_A[:, None] * x[None, :] + _B[:, None]) % np.uint64(_P)).min(axis=1)
+    return tuple(int(v) for v in sig)
 
 
 def jaccard(a: frozenset[str], b: frozenset[str]) -> float:
