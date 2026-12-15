@@ -1,0 +1,229 @@
+{
+  "targets": {
+    "greenhouse:stripe": {
+      "status": "ok",
+      "postings": 400,
+      "listed": 735,
+      "skipped": 0
+    },
+    "greenhouse:airbnb": {
+      "status": "ok",
+      "postings": 177,
+      "listed": 177,
+      "skipped": 0
+    },
+    "greenhouse:databricks": {
+      "status": "ok",
+      "postings": 400,
+      "listed": 792,
+      "skipped": 0
+    },
+    "greenhouse:cloudflare": {
+      "status": "ok",
+      "postings": 400,
+      "listed": 555,
+      "skipped": 0
+    },
+    "greenhouse:datadog": {
+      "status": "ok",
+      "postings": 399,
+      "listed": 399,
+      "skipped": 0
+    },
+    "greenhouse:figma": {
+      "status": "ok",
+      "postings": 151,
+      "listed": 151,
+      "skipped": 0
+    },
+    "greenhouse:discord": {
+      "status": "ok",
+      "postings": 27,
+      "listed": 27,
+      "skipped": 0
+    },
+    "greenhouse:coinbase": {
+      "status": "ok",
+      "postings": 229,
+      "listed": 229,
+      "skipped": 0
+    },
+    "greenhouse:instacart": {
+      "status": "ok",
+      "postings": 103,
+      "listed": 103,
+      "skipped": 0
+    },
+    "greenhouse:reddit": {
+      "status": "ok",
+      "postings": 178,
+      "listed": 178,
+      "skipped": 0
+    },
+    "greenhouse:twilio": {
+      "status": "ok",
+      "postings": 103,
+      "listed": 103,
+      "skipped": 0
+    },
+    "greenhouse:mongodb": {
+      "status": "ok",
+      "postings": 400,
+      "listed": 451,
+      "skipped": 0
+    },
+    "greenhouse:gitlab": {
+      "status": "ok",
+      "postings": 229,
+      "listed": 229,
+      "skipped": 0
+    },
+    "greenhouse:asana": {
+      "status": "ok",
+      "postings": 117,
+      "listed": 117,
+      "skipped": 0
+    },
+    "greenhouse:dropbox": {
+      "status": "ok",
+      "postings": 80,
+      "listed": 80,
+      "skipped": 0
+    },
+    "greenhouse:elastic": {
+      "status": "ok",
+      "postings": 331,
+      "listed": 331,
+      "skipped": 0
+    },
+    "greenhouse:samsara": {
+      "status": "ok",
+      "postings": 318,
+      "listed": 318,
+      "skipped": 0
+    },
+    "greenhouse:okta": {
+      "status": "ok",
+      "postings": 341,
+      "listed": 341,
+      "skipped": 0
+    },
+    "lever:palantir": {
+      "status": "ok",
+      "postings": 310,
+      "listed": 310,
+      "skipped": 0
+    },
+    "lever:spotify": {
+      "status": "ok",
+      "postings": 0,
+      "listed": 0,
+      "skipped": 0
+    },
+    "lever:plaid": {
+      "status": "failed",
+      "error": "https://api.lever.co/v0/postings/plaid: HTTP 404"
+    },
+    "lever:kraken": {
+      "status": "failed",
+      "error": "https://api.lever.co/v0/postings/kraken: HTTP 404"
+    },
+    "lever:binance": {
+      "status": "ok",
+      "postings": 4,
+      "listed": 4,
+      "skipped": 0
+    },
+    "lever:wealthfront": {
+      "status": "ok",
+      "postings": 14,
+      "listed": 14,
+      "skipped": 0
+    },
+    "lever:weride": {
+      "status": "ok",
+      "postings": 4,
+      "listed": 4,
+      "skipped": 0
+    },
+    "lever:paxos": {
+      "status": "failed",
+      "error": "https://api.lever.co/v0/postings/paxos: HTTP 404"
+    },
+    "ashby:ramp": {
+      "status": "ok",
+      "postings": 187,
+      "listed": 187,
+      "skipped": 0
+    },
+    "ashby:notion": {
+      "status": "ok",
+      "postings": 171,
+      "listed": 171,
+      "skipped": 0
+    },
+    "ashby:openai": {
+      "status": "ok",
+      "postings": 400,
+      "listed": 905,
+      "skipped": 0
+    },
+    "ashby:linear": {
+      "status": "ok",
+      "postings": 31,
+      "listed": 31,
+      "skipped": 0
+    },
+    "ashby:vanta": {
+      "status": "ok",
+      "postings": 48,
+      "listed": 48,
+      "skipped": 0
+    },
+    "ashby:retool": {
+      "status": "failed",
+      "error": "https://api.ashbyhq.com/posting-api/job-board/retool: HTTP 404"
+    },
+    "ashby:replit": {
+      "status": "ok",
+      "postings": 34,
+      "listed": 34,
+      "skipped": 0
+    },
+    "ashby:supabase": {
+      "status": "ok",
+      "postings": 81,
+      "listed": 81,
+      "skipped": 0
+    },
+    "ashby:mercury": {
+      "status": "ok",
+      "postings": 0,
+      "listed": 0,
+      "skipped": 0
+    },
+    "ashby:deel": {
+      "status": "ok",
+      "postings": 0,
+      "listed": 0,
+      "skipped": 0
+    },
+    "hn:latest": {
+      "status": "ok",
+      "postings": 226,
+      "listed": 226,
+      "skipped": 71
+    }
+  },
+  "schema_changes": {
+    "greenhouse/unknown_field/education": 1363,
+    "greenhouse/unknown_field/application_deadline": 5316,
+    "greenhouse/unknown_field/ai_disclaimer": 5316,
+    "greenhouse/unknown_field/include_ai_disclaimer": 5316,
+    "greenhouse/unknown_field/ai_opt_out_request_url": 5316,
+    "greenhouse/unknown_field/employment": 323,
+    "ashby/unknown_field/workplaceType": 1457
+  },
+  "snapshot_id": "20261215T050717Z",
+  "postings": 5893
+}

@@ -1,0 +1,55 @@
+{
+  "snapshot_id": "20261215T050717Z",
+  "created": "2026-12-15T05:07:17+00:00",
+  "postings": 5893,
+  "parts": [
+    {
+      "file": "part-000.jsonl.gz",
+      "bytes": 906254,
+      "postings": 924,
+      "sha256": "106edcbb79388f33ec73eafdc07a966bbca0981c6306d61cb205ed1bb93c4346"
+    },
+    {
+      "file": "part-001.jsonl.gz",
+      "bytes": 646173,
+      "postings": 596,
+      "sha256": "44627bd75d3caadb8d260852b7f3e9512caeef053f4c60a70222d374a632f84b"
+    },
+    {
+      "file": "part-002.jsonl.gz",
+      "bytes": 759755,
+      "postings": 889,
+      "sha256": "fdfd317d6b993161751a972acae0344621a0480ba4890296346f0efc06ef2954"
+    },
+    {
+      "file": "part-003.jsonl.gz",
+      "bytes": 762587,
+      "postings": 737,
+      "sha256": "9275ee6354956f66ed7d8b27fe8475571fbf055f41bf631eaa07ee7f02927ad5"
+    },
+    {
+      "file": "part-004.jsonl.gz",
+      "bytes": 566765,
+      "postings": 676,
+      "sha256": "e1e03375c2f818e2efdbb87448c4d8a5ee8bfa0a90c99660a40e6069bd14f7ff"
+    },
+    {
+      "file": "part-005.jsonl.gz",
+      "bytes": 712956,
+      "postings": 716,
+      "sha256": "537b1be914663b9270df8b7b8c0878549b0eab662b277705ba1acde1e740af1b"
+    },
+    {
+      "file": "part-006.jsonl.gz",
+      "bytes": 808196,
+      "postings": 781,
+      "sha256": "9f461bae3b98b904a4c327e03803505cf694dd166849d2ba875ea995a7c1b423"
+    },
+    {
+      "file": "part-007.jsonl.gz",
+      "bytes": 534295,
+      "postings": 574,
+      "sha256": "94ea21284ac9f8818be70d023b3f5e41a61dd1e4bd945b7cb1103cfbf3eeda21"
+    }
+  ]
+}
