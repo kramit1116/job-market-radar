@@ -1,9 +1,9 @@
 # How the evaluation labels are made
 
-**Who labels:** an AI model (the build agent), because the project owner was away during the build. Labels are made by reading
+**Who labels:** an AI model, not a human. Labels are made by reading
 the posting text against the guidelines below and are stored as ids and values in `eval/labels/` (never posting text). This is
 not a human check. Every number in the README that depends on these labels says so. An optional human re-check of a
-sub-sample is listed in the control repo as an owner step; until it happens the numbers are "agent-labelled".
+sub-sample is optional; until it happens the numbers are "model-labelled".
 
 **Why this matters:** a labeller and an extractor that share blind spots agree more than either agrees with the truth. In
 particular the rule-based extractor and the labeller both read the same text with the same idea of a "skill", so the extraction

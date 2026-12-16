@@ -1,6 +1,6 @@
 # Design
 
-Status: written before any code (2026-12-14). The build updates it when a decision changes, and section 10
+Status: written before any code (2026-12-14). It is updated when a decision changes, and section 10
 records what failed.
 
 ## 1. The problem
@@ -59,16 +59,16 @@ Fixed assumptions:
                             CV skill gap (CV parsed in the browser only)
 ```
 
-### 3.1 Getting data from the build session
+### 3.1 Getting data where the source APIs are blocked
 
-The build session's network policy blocks the source APIs and Hugging Face. So:
+Some environments (for example restricted CI or sandboxes) block the source APIs and Hugging Face. So:
 
 - tests use recorded, sanitised fixtures (a few hundred small payloads per source, with schema variants), and
   the pipeline is exercised end to end against a local fake of each API;
 - real snapshots are fetched by the same adapters inside a Kaggle kernel (internet on), sanitised there, and
   returned as compressed parts of at most 3 MB through `jobs/`; embeddings for the snapshot are computed there
   too. Snapshot files are not committed to the project repo; their ids, dates and checksums are;
-- on any normal machine (the owner's, or the session if the owner allows those hosts), `docker compose up` plus
+- on any machine that can reach those hosts, `docker compose up` plus
   `make ingest` fetches directly.
 
 ### 3.2 Pipeline
@@ -139,7 +139,7 @@ hashing embedder stands in behind the same interface.
 
 ## 5. Labelled samples and measurements (all into `results/` with date, commit and snapshot id)
 
-The owner is away, so labels are made during the build by the build agent (an AI model) following written
+Labels are made by an AI model following written
 guidelines in `docs/labelling.md`, with every label stored in `eval/labels/` (posting ids and labels, not
 posting text). This is stated next to every number. It is not the same as a human check: an LLM extractor scored
 against labels from an LLM is likely to look better than it is, so that comparison is marked as such. A human
@@ -161,7 +161,7 @@ re-check of a sub-sample is listed as an optional owner step.
 | Sources blocked in the session | no live data here | fixtures and fakes for tests; real snapshots through Kaggle (3.1) |
 | Source terms change or forbid this use | must stop using a source | terms recorded with dates; adapters can be disabled by config |
 | Sample bias (companies using these ATS, HN readership) | misleading "market" claims | wording and sample sizes everywhere; per-source breakdown |
-| Agent-made labels | optimistic or biased metrics | stated next to every number; optional human re-check |
+| Model-made labels | optimistic or biased metrics | stated next to every number; optional human re-check |
 | Ambiguous skill names | false matches | context rules; measured per category |
 | Personal data slips through in free text | privacy breach | stripping tests on fixtures with tricky cases; manual review of a snapshot sample |
 | Embedding model download blocked here | vector search untestable here | hashing embedder for tests; real model in Kaggle and on normal machines |
@@ -178,7 +178,7 @@ re-check of a sub-sample is listed as an optional owner step.
 | M5 | Search: full text, pgvector, hybrid; evaluation | `results/search_eval.json` with nDCG@10 and intervals for all three |
 | M6 | API and UI: trends with counts, co-occurrence, search, saved searches, CV skill gap | Playwright flows; CV never sent (network log test); TS and Python matchers agree; layouts at 390/820/1440 px |
 | M7 | Data-quality checks, run report, metrics, freshness measurement | checks fail on injected bad runs; `results/freshness.json` |
-| M8 | README with screenshot, diagram, results and limits; CI | every README number traceable to `results/`; CI green on `claude/ci` in under 10 minutes |
+| M8 | README with screenshot, diagram, results and limits; CI | every README number traceable to `results/`; CI green in under 10 minutes (see the CI badge in the README) |
 
 ## 8. Interview angles the design must support
 
@@ -186,7 +186,7 @@ How idempotent incremental ingestion works; how schema drift is caught; why MinH
 the pair sample was drawn; why a curated taxonomy; how hybrid search was evaluated and why pooling matters; why
 the CV stays in the browser; what the sample can and cannot say about the job market; who labelled the data.
 
-## 9. Open questions (decided during the build, recorded here)
+## 9. Open questions (decisions recorded here)
 
 - Exact list of companies per ATS (M1), chosen for coverage and recorded with the reason.
 - Embedding model (M5).
