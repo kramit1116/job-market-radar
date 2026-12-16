@@ -17,7 +17,8 @@ export default function Together() {
         <button type="submit">Show</button>
       </form>
       {data.state === "loading" && <Loading what="co-occurrence" />}
-      {data.state === "error" && <ErrorBox error={data.error} retry={retry} />}
+      {data.state === "error" && data.status === 404 && <Empty>“{skill}” is not a skill in the taxonomy. Check the spelling against the list on the Trends page.</Empty>}
+      {data.state === "error" && data.status !== 404 && <ErrorBox error={data.error} retry={retry} />}
       {data.state === "ok" && (data.data.with_skill === 0 ? <Empty>No posting asks for “{skill}”. Check the spelling against the list on the Trends page.</Empty> : (
         <section className="panel">
           <p className="note" style={{ marginTop: 0 }}>{data.data.with_skill} of {data.data.total} postings ask for {skill}. Pairs seen fewer than 3 times are left out.</p>

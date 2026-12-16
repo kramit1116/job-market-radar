@@ -9,11 +9,12 @@ test("trends show sample sizes and mark months with too few postings", async ({ 
   await expect(page.getByText(/Based on \d+ postings/)).toBeVisible();
 });
 
-test("a skill nobody asks for draws zero, not a broken chart", async ({ page }) => {
+test("a skill that is not in the taxonomy says so instead of showing an error", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Skill", { exact: true }).fill("COBOL");
   await page.getByRole("button", { name: "Show" }).click();
-  await expect(page.getByRole("img", { name: /asking for COBOL/ })).toBeVisible(); // the months exist, the share is 0
+  await expect(page.getByText(/“COBOL” is not a skill in the taxonomy/)).toBeVisible();
+  await expect(page.locator(".state.error")).toHaveCount(0);
 });
 
 test("co-occurrence lists other skills with counts", async ({ page }) => {
@@ -22,7 +23,8 @@ test("co-occurrence lists other skills with counts", async ({ page }) => {
   await expect(page.getByText(/of \d+ postings ask for Python/)).toBeVisible();
   await page.getByLabel("Skill").fill("NotASkill");
   await page.getByRole("button", { name: "Show" }).click();
-  await expect(page.getByText(/No posting asks for/)).toBeVisible();
+  await expect(page.getByText(/“NotASkill” is not a skill in the taxonomy/)).toBeVisible();
+  await expect(page.locator(".state.error")).toHaveCount(0);
 });
 
 test("search, save a search, reload and use it; the server never sees the saved list", async ({ page }) => {

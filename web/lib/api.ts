@@ -5,11 +5,17 @@ export type Hit = { id: string; title: string; company: string; location: string
 export type SearchResult = { query: string; mode: string; count: number; results: Hit[] };
 export type SourceRow = { source: string; open: number; total: number; newest_seen: string | null };
 
+export class ApiError extends Error {
+  constructor(public status: number) {
+    super(`The server answered ${status}`);
+  }
+}
+
 async function get<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T> {
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== "") qs.set(k, String(v));
   const r = await fetch(`/api/${path}${qs.size ? `?${qs}` : ""}`);
-  if (!r.ok) throw new Error(`The server answered ${r.status}`);
+  if (!r.ok) throw new ApiError(r.status);
   return (await r.json()) as T;
 }
 

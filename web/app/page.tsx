@@ -36,7 +36,8 @@ export default function Trends() {
         <section className="panel" aria-labelledby="t-h">
           <h2 id="t-h" style={{ marginTop: 0 }}>{skill} over time</h2>
           {trend.state === "loading" && <Loading what="the trend" />}
-          {trend.state === "error" && <ErrorBox error={trend.error} retry={retryTrend} />}
+          {trend.state === "error" && trend.status === 404 && <Empty>“{skill}” is not a skill in the taxonomy. Pick one from the list on the right.</Empty>}
+          {trend.state === "error" && trend.status !== 404 && <ErrorBox error={trend.error} retry={retryTrend} />}
           {trend.state === "ok" && (trend.data.points.length === 0 ? <Empty>No postings yet match these filters. Run an ingestion first, or widen the filters.</Empty> : <TrendChart points={trend.data.points} skill={skill} minCount={min} />)}
         </section>
         <section className="panel" aria-labelledby="top-h">
