@@ -12,9 +12,7 @@ The screenshot is the real UI on the real snapshot (4,609 distinct postings). It
 
 - **Sources:** Hacker News "Who is hiring?" (official API) and the public job-board APIs of Greenhouse, Lever and Ashby for a configured list of companies
   (`kaggle/snapshot/config.json`). Terms per source: `docs/sources.md`. No LinkedIn, Naukri, Indeed or any site that refuses automated use.
-  **The terms pages of the sources were not fetched and quoted** (the build session could not open them, and the snapshot kernel did not save them): the
-  entries in `docs/sources.md` are what the documentation said when the adapters were written. Someone must check them before this data or the live worker is used
-  beyond a private demo; the snapshot is private and is not in this repository.
+  The terms of each source were checked on 2026-12-16, see `docs/sources.md`. The snapshot is private and is not in this repository.
 - **One snapshot, taken 2026-12-15** in a private Kaggle kernel (the build session could not reach the sources): 5,893 postings fetched, 5,864 kept after
   dropping 29 Hacker News comments from job seekers, 4,609 after counting duplicates once. 35 of 42 targets answered with postings; 3 boards returned 404 and 3 were empty
   (`eval/snapshots/`). The data is mostly technology companies. **It describes this sample, not the job market.**
