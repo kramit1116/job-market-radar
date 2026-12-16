@@ -1,5 +1,7 @@
 # Job Market Radar
 
+[![CI](https://github.com/kramit1116/job-market-radar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kramit1116/job-market-radar/actions/workflows/ci.yml)
+
 Shows which skills employers ask for, from public job postings that allow automated use. It collects postings, removes duplicates, extracts skills, seniority
 and location, and offers trends (with sample sizes), skill co-occurrence, keyword/vector/hybrid search, and a skill-gap view against a pasted CV that never
 leaves the browser.
