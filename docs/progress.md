@@ -47,3 +47,7 @@
 ## Measure stage (2026-12-15)
 - N1 done (egg-info untracked). N2 not done: the three claude/ci pushes of today are used; push once tomorrow and record the run id. Neural embeddings, LLM extractor and freshness stay unmeasured and the README says so.
 
+
+## Fix round 2 (final check part 2, 2026-12-16)
+- F3: an unknown skill still gets a 404 from the API; the Trends and Co-occurrence pages now show "not a skill in the taxonomy" instead of an error box. The e2e tests assert that state (21 passed in the session, all three widths).
+- F4: ruff 0.17.7 and mypy 2.4.1 are pinned in the dev extra; code formatted with that ruff; ruff, mypy and 146 tests pass in the session.
