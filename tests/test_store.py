@@ -77,8 +77,14 @@ def _lever_postings(n: int, target: str = "acme") -> list:  # type: ignore[type-
 
     return [
         RawPosting(
-            source="lever", external_id=f"{target}:{i}", title=f"Engineer {i}", company=target, location="", text="x",
-            url=f"https://x.test/{target}/{i}", published=None,
+            source="lever",
+            external_id=f"{target}:{i}",
+            title=f"Engineer {i}",
+            company=target,
+            location="",
+            text="x",
+            url=f"https://x.test/{target}/{i}",
+            published=None,
         )
         for i in range(n)
     ]

@@ -158,11 +158,13 @@ def read_parts(directory: Path, verify: bool = True) -> Iterator[RawPosting]:
 
 def adapters(clients: dict[str, PoliteClient]) -> dict[str, Callable[[str, dict[str, Any]], FetchResult]]:
     """Job adapters for the worker: one function per source that fetches a target (board token, or `latest` for hn)."""
+
     def make(source: str) -> Callable[[str, dict[str, Any]], FetchResult]:
         def fetch(target: str, params: dict[str, Any]) -> FetchResult:
             for t in targets({source: [target]}):
                 return t.fetch(clients[source])
             raise ValueError(f"unknown source {source}")
+
         return fetch
 
     return {s: make(s) for s in ("greenhouse", "lever", "ashby", "hn")}
