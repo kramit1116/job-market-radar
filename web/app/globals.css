@@ -15,7 +15,7 @@
 }
 * { box-sizing: border-box; }
 html { color-scheme: light; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: var(--step-1)/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--step-1)/1.5 "Instrument Sans Variable", system-ui, "Segoe UI", sans-serif; }
 a { color: var(--accent); }
 header.site { background: var(--panel); border-bottom: 1px solid var(--line); }
 header.site .in { max-width: 72rem; margin: 0 auto; padding: 0.75rem 1rem; display: flex; gap: 1.5rem; align-items: baseline; flex-wrap: wrap; }
@@ -46,12 +46,24 @@ th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(
 th { color: var(--muted); font-weight: 600; }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .bar { display: inline-block; height: 0.6rem; background: var(--accent); border-radius: 2px; vertical-align: middle; }
-.grid2 { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
-@media (min-width: 820px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.grid2 { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.grid2.start { align-items: start; }
+@media (min-width: 820px) { .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 ul.plain li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.75rem 1rem; }
 .tag { display: inline-block; padding: 0.05rem 0.45rem; margin: 0.15rem 0.25rem 0 0; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; background: #f0eee7; }
 .tag.have { border-color: var(--accent); background: #e1efee; }
 .chart text { font-size: 12px; fill: var(--muted); }
 .chart .small { fill: var(--warn); }
-@media (max-width: 520px) { h1 { font-size: var(--step-2); } }
+/* The notice sits above every page while the data is generated. */
+.demo { background: #fbf1d9; border-bottom: 1px solid #dfc88f; font-size: var(--step-0); }
+.demo p { max-width: 72rem; margin: 0 auto; padding: 0.6rem 1rem; }
+/* Asked for and missing is an outline to fill; asked for and on the CV is filled. */
+.shares .track { width: 55%; vertical-align: middle; }
+.shares .bar { display: block; min-width: 2px; }
+.shares .bar.missing { background: transparent; box-shadow: inset 0 0 0 1.5px var(--warn); }
+@media (max-width: 520px) {
+  h1 { font-size: 1.5rem; }
+  nav { width: 100%; margin-left: -0.7rem; gap: 0; }
+  nav a { padding: 0.55rem 0.7rem; }
+}
