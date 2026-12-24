@@ -75,3 +75,22 @@ test("no horizontal scroll at this width and the keyboard reaches the main contr
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toBeVisible();
 });
+
+test("generated data says so on every page, and its postings are not links to nowhere", async ({ page }) => {
+  for (const path of ["/", "/cooccurrence", "/search", "/gap"]) {
+    await page.goto(path);
+    await expect(page.getByRole("complementary", { name: "About this data" })).toContainText("companies are invented");
+  }
+  await page.goto("/search");
+  await page.getByLabel("Query").fill("data engineer");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page.getByRole("list", { name: "Results" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Results" }).getByRole("link")).toHaveCount(0);
+});
+
+test("skill gap: the sample CV gives a comparison in one click", async ({ page }) => {
+  await page.goto("/gap");
+  await page.getByRole("button", { name: "Try it with a sample CV" }).click();
+  await expect(page.getByText(/Asked for and missing from your CV/)).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Python", exact: true })).toBeVisible();
+});

@@ -46,7 +46,11 @@ export default function Search() {
         <ul className="plain" aria-label="Results">
           {res.data.results.map((h) => (
             <li key={h.id}>
-              <strong><a href={h.url} rel="noopener noreferrer" target="_blank">{h.title}</a></strong>
+              {new URL(h.url).hostname.endsWith(".invalid") ? ( // a generated posting: there is no page to open
+                <strong>{h.title}</strong>
+              ) : (
+                <strong><a href={h.url} rel="noopener noreferrer" target="_blank">{h.title}</a></strong>
+              )}
               <div className="note">{h.company}{h.location ? ` · ${h.location}` : ""}{h.seniority && h.seniority !== "unknown" ? ` · ${h.seniority}` : ""}{h.work_mode && h.work_mode !== "unknown" ? ` · ${h.work_mode}` : ""}</div>
               <div>{h.skills.map((s) => <span key={s} className="tag">{s}</span>)}</div>
             </li>
