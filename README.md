@@ -6,7 +6,7 @@ Shows which skills employers ask for, from public job postings that allow automa
 and location, and offers trends (with sample sizes), skill co-occurrence, keyword/vector/hybrid search, and a skill-gap view against a pasted CV that never
 leaves the browser.
 
-**Try it online:** ONLINE_URL (start with *Skill gap*, it has a sample CV). The public demo runs on 240 generated postings from invented companies and says so on
+**Try it online:** https://job-market-radar-nine.vercel.app (start with *Skill gap*, it has a sample CV). The public demo runs on 240 generated postings from invented companies and says so on
 every page, because the real postings may not be republished. The collector and the scheduler run only on your own machine.
 
 ![Trends from the 2026-12-15 snapshot](docs/screenshots/trends.png)
