@@ -6,6 +6,9 @@ Shows which skills employers ask for, from public job postings that allow automa
 and location, and offers trends (with sample sizes), skill co-occurrence, keyword/vector/hybrid search, and a skill-gap view against a pasted CV that never
 leaves the browser.
 
+**Try it online:** ONLINE_URL (start with *Skill gap*, it has a sample CV). The public demo runs on 240 generated postings from invented companies and says so on
+every page, because the real postings may not be republished. The collector and the scheduler run only on your own machine.
+
 ![Trends from the 2026-12-15 snapshot](docs/screenshots/trends.png)
 
 The screenshot is the real UI on the real snapshot (4,609 distinct postings). It shows counts only.
@@ -75,6 +78,17 @@ open postings per source, seconds since the last successful run per source, jobs
 
 `make demo` data is generated from templates and says so; it is for looking at the UI. Docker images are built in CI ([green run on main](https://github.com/kramit1116/job-market-radar/actions/runs/49738231202)).
 
+## The public demo
+
+`vercel.json` puts the Next.js app and the API on one address as two Vercel services. `vercel_app.py` starts `radar.online`, which is the same read-only API plus one
+protected route, `/internal/refresh-demo`: once a day it creates the tables if they are missing and moves the generated postings along, so the newest month is
+always the current one. It needs `DATABASE_URL` (any Postgres; pgvector is not used), `DATABASE_URL_UNPOOLED` when the first one goes through a pooler, and
+`CRON_SECRET`. Fill it the first time with:
+
+```
+curl -H "Authorization: Bearer $CRON_SECRET" https://<address>/internal/refresh-demo
+```
+
 ## Architecture
 
 ```
@@ -83,8 +97,8 @@ snapshot / scheduler -> adapters (HN, Greenhouse, Lever, Ashby), polite client, 
    -> FastAPI (read-only): trends, co-occurrence, search, sources, taxonomy -> Next.js (CV matched in the browser)
 ```
 
-`docs/design.md` has the choices, rejected options and what failed. `src/radar/` code, `tests/` 146 Python tests, `web/` UI with vitest and Playwright
-(7 flows at 1440, 820 and 390 px, including a test that the CV text appears in no request), `eval/` labels (ids and values, no posting text), `taxonomy/`.
+`docs/design.md` has the choices, rejected options and what failed. `src/radar/` code, `tests/` 152 Python tests, `web/` UI with vitest and Playwright
+(9 flows at 1440, 820 and 390 px, including a test that the CV text appears in no request), `eval/` labels (ids and values, no posting text), `taxonomy/`.
 
 ## Limitations
 
