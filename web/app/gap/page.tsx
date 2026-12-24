@@ -4,6 +4,7 @@ import { Empty, ErrorBox, Loading } from "@/components/State";
 import { api } from "@/lib/api";
 import { skillGap, type Gap } from "@/lib/gap";
 import { buildMatcher, type TaxonomyData } from "@/lib/matcher";
+import { SAMPLE_CV, SAMPLE_JOB } from "@/lib/sample";
 
 export default function GapPage() {
   const [tax, setTax] = useState<TaxonomyData | null>(null);
@@ -15,19 +16,27 @@ export default function GapPage() {
   const matcher = useMemo(() => (tax ? buildMatcher(tax) : null), [tax]);
   const mine = useMemo(() => (matcher ? matcher.extract(cv) : []), [matcher, cv]);
 
-  async function compare() {
+  async function compare(job = q, skills = mine) {
     setState({ s: "loading" });
     try {
       // Only the search words go to the server. The CV text is matched here, in the browser.
-      const r = await api.search(q.trim(), "hybrid", 50);
-      setState({ s: "ok", gap: skillGap(mine, r.results) });
+      const r = await api.search(job.trim(), "hybrid", 50);
+      setState({ s: "ok", gap: skillGap(skills, r.results) });
     } catch (e) { setState({ s: "error", e: e instanceof Error ? e.message : "Search failed" }); }
+  }
+
+  function trySample() {
+    if (!matcher) return;
+    setCv(SAMPLE_CV);
+    setQ(SAMPLE_JOB);
+    void compare(SAMPLE_JOB, matcher.extract(SAMPLE_CV));
   }
 
   return (
     <>
       <h1>Skill gap</h1>
       <p className="lead">Paste your CV, choose a kind of job, and see which of the skills those postings ask for you already list. <strong>Your CV is read in this browser only.</strong> The server receives the search words and nothing else.</p>
+      <p><button type="button" className="quiet" disabled={!matcher} onClick={trySample}>Try it with a sample CV</button></p>
       {taxError && <ErrorBox error={taxError} />}
       <div className="grid2">
         <section>
@@ -47,13 +56,29 @@ export default function GapPage() {
             <div className="panel">
               <p className="note" style={{ marginTop: 0 }}>Based on the {state.gap.sample} best matches. Share = postings asking for the skill.</p>
               <h2 style={{ marginTop: 0 }}>Asked for and missing from your CV</h2>
-              <table><tbody>{state.gap.missing.slice(0, 15).map((m) => <tr key={m.skill}><td>{m.skill}</td><td className="num">{Math.round(m.share * 100)}%</td></tr>)}</tbody></table>
+              <Shares rows={state.gap.missing} />
               <h2>Asked for and on your CV</h2>
-              {state.gap.have.length ? <table><tbody>{state.gap.have.slice(0, 15).map((m) => <tr key={m.skill}><td>{m.skill}</td><td className="num">{Math.round(m.share * 100)}%</td></tr>)}</tbody></table> : <p className="note">None of the skills asked for appear on your CV.</p>}
+              {state.gap.have.length ? <Shares rows={state.gap.have} have /> : <p className="note">None of the skills asked for appear on your CV.</p>}
             </div>
           ))}
         </section>
       </div>
     </>
+  );
+}
+
+function Shares({ rows, have = false }: { rows: Gap["missing"]; have?: boolean }) {
+  return (
+    <table className="shares">
+      <tbody>
+        {rows.slice(0, 15).map((m) => (
+          <tr key={m.skill}>
+            <td>{m.skill}</td>
+            <td className="track" aria-hidden><span className={have ? "bar" : "bar missing"} style={{ width: `${Math.round(m.share * 100)}%` }} /></td>
+            <td className="num">{Math.round(m.share * 100)}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
